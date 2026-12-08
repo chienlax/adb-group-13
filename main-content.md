@@ -1,8 +1,5 @@
 # Learned and LLM-powered DBMS components
 
-<!-- register-exempt: RHETORICAL-QA COMBATIVE -->
-<!-- acronyms-ok: COMP5330 BIg SQLs BIRD DBMS-LLM IMDb GPT-4 US NBA SQLite CTU DIN-SQL DB-first CLO AI4DB DB4AI LLM4DATA DATA4LLM NL2SQL UDF LLM-PM DATA -->
-
 Lecture backbone for the team-taught lecture video of COMP5330 Advanced Database Systems. Each `###` unit is one slide-sized idea. Its **takeaway** line becomes the slide title, its narration becomes the speaker notes and the spoken script of the video, and its figure, check and table blocks become the slide body. A unit marked *(read after the video)* and a block marked **Read after the video** are part of the deck and of the reading, but the video does not narrate them.
 
 Sources: Kraska et al. (2018), "The Case for Learned Index Structures"; Marcus et al. (2021), "Bao: Learning to Steer Query Optimizers"; Li et al. (2023), "Can LLM Already Serve as a Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs" (BIRD); Yan et al. (2025), "DBMS-LLM Integration Strategies in Industrial and Business Applications". The map of Part 0 also draws on two overview papers: Li, Zhou and Cao (2021), "AI Meets Database: AI4DB and DB4AI", and Zhou et al. (2025), "A Survey of LLM × DATA". Full references are at the end. A check script in the work folder prints every number of the running examples.
@@ -186,7 +183,7 @@ For the twelve keys, a least-squares fit gives $\hat p = 0.208 \cdot \text{key} 
 > File: `main-content-work/figures/F3_cdf_line.png` (also `.svg`)
 > Credit: Made for this lecture.
 
-The keys form two clusters, 3 to 12 and 30 to 46, so no straight line passes through all the points. The rest of Part 1 deals with that gap.
+The keys form two clusters, 3 to 12 and 30 to 46, so no straight line passes through all the points. Next, we see how a learned index bounds and shrinks that gap.
 
 ### 1.3 Error bounds and the search window
 
@@ -237,7 +234,7 @@ They called the network from Python through TensorFlow (a machine-learning libra
 
 The first reason is an engineering problem, and the second and third reasons need a different design.
 
-> **Read after the video.** The authors' Learning Index Framework (LIF) never calls TensorFlow at lookup time: it extracts the trained weights and generates C++ code, which runs a simple model in about 30 nanoseconds.
+> **Read after the video.** Kraska et al.'s Learning Index Framework (LIF) does not call TensorFlow at lookup time; it extracts the trained weights and writes C++ code, which runs a simple model in about 30 nanoseconds.
 
 ### 1.6 Recursive model index
 
@@ -320,7 +317,7 @@ On the paper's data, conflicts fell from 35.3% to 7.9% on Map, from 35.3% to 24.
 
 **Takeaway:** A learned Bloom filter is a classifier that answers "probably in the set", backed by a small ordinary Bloom filter for the keys the classifier misses, so it keeps the rule of no false negatives.
 
-A **Bloom filter** answers "is this key in the set?" with no false negatives and a small rate of false positives (Appendix A4). Can a model do the same in less memory? A Bloom filter is a binary classifier, key or non-key, so the natural model is a classifier $f(x)$ that outputs the probability that $x$ is a key, with a threshold $\tau$. A classifier alone has false negatives, keys that it scores below $\tau$. The repair is the pattern of the hybrid index: put the stored keys with $f(x) < \tau$ in a small ordinary Bloom filter, the **overflow filter**. A lookup asks the classifier first and, if the score is below $\tau$, asks the overflow filter. Every stored key is caught by one of the two.
+A **Bloom filter** answers "is this key in the set?" with no false negatives and a small rate of false positives (Appendix A4). Can a model do the same in less memory? A Bloom filter is a binary classifier, key or non-key, so the natural model is a classifier $f(x)$ that outputs the probability that $x$ is a key, with a threshold $\tau$. A classifier alone has false negatives, keys that it scores below $\tau$. The repair is the pattern of the hybrid index: put the stored keys with $f(x) < \tau$ in a small ordinary Bloom filter, the **overflow filter**. A lookup checks the classifier first and, if the score is below $\tau$, checks the overflow filter. Every stored key is found by one of the two.
 
 > **Figure F10.** Top: an ordinary Bloom filter, $k$ hash functions into a bit array. Bottom: the learned Bloom filter, a classifier with threshold $\tau$ and an overflow Bloom filter for the keys the classifier rejects.
 > File: `main-content-work/figures/F10_learned_bloom.png` (also `.svg`)
@@ -338,17 +335,17 @@ A non-key passes if the classifier accepts it, or if the classifier rejects it a
 
 **Answers to the checks of Part 1.**
 
-- **Q1.** The minimum error is 0 and the maximum error is the page size, 100 positions: the tree says "the key is in this page". A lookup visits $\log_{100}(10^8) = 4$ levels: 100 million, 1 million, 10,000, 100, then the record.
-- **Q2.** Stage 1 predicts $41/4 = 10.25$, and $\lfloor 2 \cdot 10.25 / 12 \rfloor = \lfloor 1.708 \rfloor = 1$, so expert 1 handles the key. Expert 1 predicts $0.31 \cdot 41 - 3.34 = 9.37$, the window is $[9.00, 9.55]$, and the search checks only position 9, where key 41 is.
+- **Q1.** The minimum error is 0 and the maximum error is the page size, 100 positions: the tree says "the key is in this page". A lookup visits $\log_{100}(10^8) = 4$ levels: 100 million, 1 million, 10,000 and 100 before reaching the record.
+- **Q2.** Stage 1 predicts $41/4 = 10.25$ and computes $\lfloor 2 \cdot 10.25 / 12 \rfloor = \lfloor 1.708 \rfloor = 1$; expert 1 therefore handles the key. Expert 1 predicts $0.31 \cdot 41 - 3.34 = 9.37$ with window $[9.00, 9.55]$, and the search checks only position 9 (key 41).
 
 **Questions for the discussion board.**
 
-- *Is the learned index used in real systems?* The paper evaluates a research prototype; it reports no production deployment. Its experiments use read-only in-memory data, and support for inserts is left open.
-- *Why not use interpolation search, which also guesses a position from the key?* Interpolation search is a learned index with the simplest model, a line through the first and last key of the current range. The paper compares against a fixed-size B-tree with interpolation search and reports 280 ns against 105 ns for its multivariate learned index on log-normal data (its Figure 5).
+- *Is the learned index used in real systems?* Kraska et al. (2018) evaluate a research prototype and report no production deployment. Their experiments use read-only in-memory data, and support for inserts is left open.
+- *Why not use interpolation search, which also guesses a position from the key?* Interpolation search is a learned index with the simplest model, a line through the first and last key of the current range. Kraska et al. compare against a fixed-size B-tree with interpolation search and report 280 ns against 105 ns for their multivariate learned index on log-normal data (Figure 5).
 - *What happens when the data changes?* The model and its error bounds are valid only for the keys they were computed on. New keys need retraining or a separate structure; a B-tree rebalances locally instead.
 - *Does a learned index need a GPU?* No. All results of the paper run on a CPU; the GPU argument concerns future hardware.
 
-The keys taught the index for free: every stored key comes with its position. Most components of a DBMS are not so lucky. To learn which query plan is fast, you must run the plan and wait. How do you learn from labels that cost a query execution each? That is the problem of the query optimizer, one box up on the map.
+The sorted keys supply training labels at no extra cost because every stored key already has a known position. Most other DBMS components lack free labels. To learn which query plan is fast, you must run the plan and wait. How do you learn from labels that cost a query execution each? That is the problem of the query optimizer, one box up on the map.
 
 ---
 
@@ -370,7 +367,7 @@ The figure shows a query of our lab: the orders of one warehouse, joined to thei
 > File: `main-content-work/figures/F11_explain_analyze.png` (also `.svg`)
 > Credit: Made for this lecture from the PostgreSQL plans of the lab.
 
-So is switching nested loops off a fix? Bao's Figure 1 tries exactly that on two queries of the Join Order Benchmark (JOB, 113 queries over the IMDb movie database). Query 16b runs 3 times faster without loop joins. Query 24b runs almost 50 times slower, because for that query the loop join was the right choice.
+Is switching nested loops off a general fix? Bao's Figure 1 tries exactly that on two queries of the Join Order Benchmark (JOB, 113 queries over the IMDb movie database). Query 16b runs 3 times faster without loop joins. Query 24b runs almost 50 times slower, because for that query the loop join was the right choice.
 
 > **Figure F12.** Run time with nested-loop joins disabled, relative to PostgreSQL's default plan, on a log scale: query 16b becomes 3 times faster, query 24b almost 50 times slower.
 > File: `main-content-work/figures/F12_loop_join_hint.png` (also `.svg`)
@@ -391,13 +388,13 @@ For Qb, H1 is 3 times faster than the default, whereas for Qa it is 47.5 times s
 
 Earlier systems trained models to replace the cardinality estimator or the whole optimizer, the end-to-end optimizers of the AI4DB map.
 
-The common cause was ambition: each system tried to replace the optimizer, so it had to relearn everything the optimizer already knew.
+These failures shared one cause: because each system tried to replace the optimizer, it had to relearn everything the optimizer already knew.
 
-> **Read after the video.** Problems that Marcus et al., who wrote some of these optimizers, name:
+> **Read after the video.** Marcus et al., who built earlier learned optimizers, identify sample efficiency, brittleness and tail catastrophe:
 >
 > 1. **Sample efficiency.** A learned cardinality estimator needs true cardinalities as labels, and computing them is the expensive work the estimator was meant to avoid. Reinforcement-learning optimizers needed thousands of queries, on the order of days, before they beat the traditional optimizer.
 > 2. **Brittleness.** When the data, the schema or the workload changed, the models went stale or had to be retrained from scratch.
-> 3. **Tail catastrophe.** On average the learned optimizers did well, but on a few queries they chose plans about 100 times slower. For a dashboard that waits for its slowest query, the average does not matter.
+> 3. **Tail catastrophe.** On average the learned optimizers did well, but on a few queries they chose plans about 100 times slower. For a dashboard that displays only after its slowest query finishes, tail latency controls the user wait time.
 
 ### 2.3 Query hints and hint sets
 
@@ -409,7 +406,7 @@ A **hint set** is a valid combination of flags, and Bao assumes that the valid s
 
 For each incoming query Bao asks the optimizer for one plan per hint set, predicts which plan will run fastest, and executes that one. Every candidate plan is a correct plan, because the optimizer built it, and the choice is small: 48 plans, where mixing parts of plans across hint sets would give, by the paper's bound $O(k \times 2^n)$ for $k$ hint sets and $n$ relations, on the order of $48 \cdot 2^5 = 1{,}536$ options for a query over 5 relations.
 
-> **Read after the video.** The paper does not list the 48 sets or say which of the 49 combinations with at least one operator of each kind it leaves out; for the details it points to an online appendix.
+> **Read after the video.** Marcus et al. (2021) do not list the 48 sets or state which of the 49 combinations with at least one operator of each kind they leave out. They refer readers to an online appendix for details.
 
 ### 2.4 Hint selection as a contextual bandit
 
@@ -421,7 +418,7 @@ Bao maps onto it directly. Each hint set is an arm, and each query is one round.
 
 The quantity to keep small is the **regret**: how much slower the chosen plan was than the best plan for that query. In the running example, if Bao runs Qb with H0 it takes 30 seconds while H1 would have taken 10, a regret of 20 seconds. Running Qa with H1 costs a regret of 93 seconds, and running Qa with H2 only 0.1 seconds.
 
-> **Read after the video.** Marcus et al. square the difference in their Equation 1, $R_q = \big(P(\text{chosen plan}) - \min_i P(\text{plan of hint set } i)\big)^2$, where $P$ is the run time of a plan; squaring makes one large loss count more than several small ones with the same total. For Qb with H0 that is $20^2 = 400$ squared seconds. Part 2 uses the plain difference in seconds.
+> **Read after the video.** Marcus et al. square the difference in their Equation 1, $R_q = \big(P(\text{chosen plan}) - \min_i P(\text{plan of hint set } i)\big)^2$, where $P$ is the run time of a plan. Squaring makes one large loss count more than several small ones with the same total. For Qb with H0 that is $20^2 = 400$ squared seconds. Part 2 uses the plain difference in seconds.
 
 > **Check Q3.** Without any model, what is the regret of always choosing H0, on Qa and on Qb? Which single hint set has the smallest total regret over one run of Qa and one run of Qb?
 
@@ -459,7 +456,7 @@ On the running example, where each query's best hint set is far ahead or almost 
 
 Always running the default costs 2 seconds on every run, 1,000 seconds in total. Greedy averages 297 seconds, but in 24.5% of the simulations an unlucky early run made H1 look slow, greedy locked onto a worse hint set, and it was still losing time at the end. Thompson sampling averages 103 seconds, and only 0.3% of its simulations were still losing at the end. Bao cannot know in advance which case a query is in, so it accepts the small loss to avoid the large one. Both experiments are toys that show the mechanism; they do not reproduce Bao's numbers.
 
-> **Read after the video.** The simulated Thompson sampling draws, for each hint set, a plausible average log run time from a normal distribution centred on the observed average, with a spread that shrinks as the hint set is tried more often, and takes the hint set with the best draw.
+> **Read after the video.** For each hint set, the simulated Thompson sampling draws an average log run time from a normal distribution centred on the observed mean. The distribution spread shrinks as the hint set runs more often, and the policy picks the hint set with the best draw.
 
 ### 2.6 Plan trees as vectors
 
@@ -471,9 +468,9 @@ To predict the run time of a plan, the model needs the plan as numbers. Bao does
 > File: `main-content-work/figures/F14_plan_vectors.png` (also `.svg`)
 > Credit: Adapted from Marcus et al. (2021), Figures 3 and 4.
 
-The encoding answers the brittleness problem of earlier learned optimizers by what it leaves out. The vectors contain no table names and no column names, so a schema change does not invalidate the model. The data enters only through the optimizer's own estimates, so when the data changes, the estimates change with it.
+The encoding avoids the brittleness of earlier learned optimizers because its vectors contain no table names and no column names, so a schema change does not invalidate the model. The data enters only through the optimizer's own estimates, so when the data changes, the estimates change with it.
 
-> **Read after the video.** Bao can also add to each scan node the fraction of the scanned table that is already in the buffer cache. The cache fraction lets Bao prefer a plan whose input is already in memory, which a traditional cost model captures, if at all, only with much engineering and hand-tuning.
+> **Read after the video.** Bao can also add to each scan node the fraction of the scanned table that is already in the buffer cache. The cache fraction lets Bao prefer a plan whose input is already in memory. Traditional cost models capture this effect only with heavy engineering and hand-tuning.
 
 ### 2.7 Tree convolution
 
@@ -487,7 +484,7 @@ It works like image convolution (Appendix A9), where a small filter looks at a p
 > File: `main-content-work/figures/F15_tree_conv.png` (also `.svg`)
 > Credit: Adapted from the description in Marcus et al. (2021), Section 3.1.2 and Figure 5.
 
-> **Read after the video.** To test whether a neural network is needed, the authors trained a random forest and a linear regression on summary statistics of the node vectors. Neither matched PostgreSQL's performance, which suggests that the tree structure matters.
+> **Read after the video.** To test whether Bao needs a neural network, Marcus et al. (2021) trained a random forest and a linear regression on summary statistics of the node vectors. Neither matched PostgreSQL's performance, which suggests that keeping the tree structure matters.
 
 ### 2.8 Training loop of Bao
 
@@ -499,7 +496,7 @@ It works like image convolution (Appendix A9), where a small filter looks at a p
 
 Classical Thompson sampling draws a new model after every round. For Bao that would mean training a neural network after every query, on an experience that grows without bound. Bao therefore retrains only every $n$ queries and keeps only the $k$ most recent experiences; the experiments use $n = 100$ and $k = 2000$. Between retrainings Bao keeps the same sampled model, so a bad choice can repeat until the next retraining.
 
-> **Read after the video.** Planning also becomes slower: the maximum planning time was 210 ms for Bao against 140 ms for PostgreSQL.
+> **Read after the video.** Planning becomes slower under Bao: maximum planning time reached 210 ms compared with 140 ms for PostgreSQL.
 
 ### 2.9 Results and limits of Bao
 
@@ -517,7 +514,7 @@ A smaller experiment shows that the model starts inaccurate. Bao's prediction er
 
 Bao can only choose among plans the optimizer produces, so it cannot find a plan that no hint set leads to. It needs many queries on the same database to learn from, a GPU for training, and a cost-based optimizer that accepts hints.
 
-> **Read after the video.** Against a commercial database system the gain was about 20%. Neo, an earlier learned optimizer that builds plans itself, needed 24 hours to match PostgreSQL and overtook Bao after 65 hours on a stable workload. Two more experiments test the design. One hint set is not enough: the best single hint set (disable loop joins) was worse than PostgreSQL's default. A bad hint set is dropped fast: a hint set that forces cross joins, 100 times slower than optimal, was tried once and never again. Bao's decision is also not a clean bandit round, because a chosen plan changes what is in the cache for the next query.
+> **Read after the video.** Against a commercial database system the gain was about 20%. Neo, an earlier learned optimizer that builds plans itself, needed 24 hours to match PostgreSQL and overtook Bao after 65 hours on a stable workload. Two more experiments test the design. No single fixed hint set beat PostgreSQL's default (even the best one, disabling loop joins, ran slower). Bao tried a cross-join hint set (100 times slower than optimal) once and did not pick it again. Bao's rounds are not strictly independent bandit rounds because each executed plan changes which pages remain in the buffer cache for the next query.
 
 ### 2.10 Guiding questions for Bao
 
@@ -529,16 +526,16 @@ Bao can only choose among plans the optimizer produces, so it cannot find a plan
 
 **Answers to the checks of Part 2.**
 
-- **Q3.** Always H0: regret 0 on Qa (H0 is best there) and 20 seconds on Qb, total 20. H1: 93 on Qa and 0 on Qb, total 93. H2: 0.1 on Qa and 23 on Qb, total 23.1. H0 has the smallest total, yet it still loses 20 seconds on every run of Qb; choosing per query, H0 for Qa and H1 for Qb, has regret 0.
+- **Q3.** Always H0: regret 0 on Qa (H0 is best there) and 20 seconds on Qb, total 20. H1: 93 on Qa and 0 on Qb, total 93. H2: 0.1 on Qa and 23 on Qb, total 23.1. H0 has the smallest total yet still loses 20 seconds on every run of Qb. Choosing per query (H0 for Qa and H1 for Qb) gives regret 0.
 - **Q4.** $\max(2/8, 8/2) - 1 = 4 - 1 = 3$, a Q-error of 300%, the same as predicting 8 for a plan that takes 2. The plain ratio would give 0.25 for one error and 4 for the other, as if under-estimating were a smaller mistake; Q-error measures both as "off by a factor of 4". Under the common definition without $-1$, both errors score 4.
 
 **Questions for the discussion board.**
 
 - *Does Bao change the SQL?* No. It changes only which operators the optimizer is discouraged from using, through flags such as `enable_nestloop`. The result of the query is the same.
 - *Can I use Bao on any database?* The prototype runs on PostgreSQL and was also tested on a commercial system. It needs an optimizer that accepts hints and enough queries on the same database to learn from.
-- *What about a query Bao has never seen?* The model sees only plan structure and estimates, not query text, so it generalizes to new queries built from known operators. On the 113 JOB queries held out from training, Bao had regressions on only three, all under 3 seconds, and improved ten by more than 20 seconds.
-- *Why not use the most accurate model instead of sampling?* The most likely model never tries hint sets it believes are slow, so it cannot discover that it was wrong.
-- *Greedy did better on the two invented queries Qa and Qb. Why not use greedy?* Greedy wins when the best hint set is far ahead, because one try is enough to see it (153 against 174 seconds of regret). It fails when hint sets are close and run times are noisy: in the simulation of Part 2 it stayed with a worse hint set in 24.5% of the simulations, against 0.3% for Thompson sampling.
+- *What about a query Bao has never seen?* Because the model reads only plan structure and estimates without query text, it generalizes to new queries built from known operators. On the 113 held-out JOB queries, Bao regressed on only three (all under 3 seconds) and improved ten by more than 20 seconds.
+- *Why not use the most accurate model instead of sampling?* Because the most likely model never tries hint sets it predicts are slow, it cannot correct a wrong estimate.
+- *Greedy did better on the two invented queries Qa and Qb. Why not use greedy?* Greedy wins when the best hint set is far ahead because one try is enough to see it (153 against 174 seconds of regret). It fails when hint sets are close and run times are noisy: in the simulation of Part 2 it stayed with a worse hint set in 24.5% of the simulations, against 0.3% for Thompson sampling.
 
 The index model and Bao both predict a number, and a working system checks that number: the local search checks the position, the optimizer guarantees each plan. What if the model produces the whole query? Then there is no hand-built system behind it to catch the mistake. That is the setting of text-to-SQL.
 
@@ -579,7 +576,7 @@ It has five employees:
 | 4 | Tran | US$42,000.00 | Poor | 3 (Analyst) |
 | 5 | Nguyen | US$75,000.00 | Excellent | 3 (Analyst) |
 
-In this database `salary` is stored as text, in the form `US$57,500.00`, the way it arrived from another system. Real databases are full of such values.
+In this database `salary` is stored as text, in the form `US$57,500.00`, the way it arrived from another system. Production databases often store numeric values in formatted text like this.
 
 ### 3.2 Limits of earlier benchmarks
 
@@ -636,7 +633,7 @@ Table 2. Four predicted queries on the employee database.
 
 Two of four predictions are correct, so $\text{EX} = 2/4 = 0.5$. The VES adds the rewards of the correct ones and divides by all four: $(1 + 0.5)/4 = 0.375$. Question 4 shows what VES adds: the query is right but four times slower than the gold query, and VES takes half its credit away.
 
-> **Check Q5.** Suppose the model fixes question 2 by using the correct salary conversion, with the same run time as the gold query. What are the new EX and VES? What would the reward of question 4 be if its predicted query ran in 0.45 s instead of 3.60 s?
+> **Check Q5.** Suppose the model fixes question 2 with the correct salary conversion at the same run time as the gold query. What are the new EX and VES? What would the reward of question 4 be if its predicted query ran in 0.45 s instead of 3.60 s?
 
 ### 3.5 Accuracy of LLMs on BIRD
 
@@ -677,19 +674,19 @@ BIRD treats efficiency as part of the task, because its largest database holds 4
 | Question | LLM text-to-SQL (BIRD) |
 |---|---|
 | T1. What does the model predict? | A whole SQL query, from the question, the schema and the evidence |
-| T2. What limits the damage? | The weakest of the three: the query either does not run, or it runs and returns a result that nothing checks; evidence written by specialists reduces errors. GPT-4 reaches 54.89% against 92.96% for humans |
+| T2. What limits the damage? | The weakest of the three: the query either stops with an error or returns a result that the DBMS does not check against user intent; specialist evidence reduces errors. GPT-4 reaches 54.89% against 92.96% for humans |
 | T3. Where does the signal come from? | Pretraining on text and code, examples in the prompt, or fine-tuning on question-SQL pairs written by people, which are expensive |
 
 **Answers to the checks of Part 3.**
 
-- **Q5.** Three of four are correct, so $\text{EX} = 3/4 = 0.75$. The VES is $(1 + 1 + 0 + 0.5)/4 = 0.625$. With 0.45 s, question 4 would earn $\sqrt{0.90/0.45} = \sqrt 2 = 1.414$, more than 1, because it beats the gold query.
-- **Q6.** (a) Misunderstood database content: `positiontitle` belongs to `position`, and `employee` has no such column, so the model recalled the structure wrongly, as in the paper's example of a column placed in the wrong table. (b) Wrong schema linking: the columns exist, but the model tied the word "performance" to `salary` instead of `performance`. (c) Misunderstood evidence: the evidence said "eligible means Excellent", and the query used "not Poor".
+- **Q5.** Because three of four predictions are correct, $\text{EX} = 3/4 = 0.75$. The VES is $(1 + 1 + 0 + 0.5)/4 = 0.625$. At 0.45 s, question 4 scores $\sqrt{0.90/0.45} = \sqrt 2 = 1.414$ (above 1) because it beats the gold query.
+- **Q6.** (a) Misunderstood database content: because `positiontitle` belongs to `position` and `employee` has no such column, the model recalled the structure wrongly (like the paper's example of a column in the wrong table). (b) Wrong schema linking: the columns exist, but the model tied the word "performance" to `salary` instead of `performance`. (c) Misunderstood evidence: the evidence said "eligible means Excellent", and the query used "not Poor".
 
 **Questions for the discussion board.**
 
-- *If EX compares result sets, can a wrong query score as correct?* Yes, when the data does not separate it from the right one. On the example database of Part 3, `performance = 'Good' OR performance = 'Excellent'` returns the same rows as the gold query for question 3, because no employee is rated Good. The paper notes a related false positive: comparing sets ignores `ORDER BY`.
+- *If EX compares result sets, can a wrong query score as correct?* Yes, when the data does not separate it from the right one. On the example database of Part 3, `performance = 'Good' OR performance = 'Excellent'` returns the same rows as the gold query for question 3 because no employee is rated Good. Li et al. (2023) note a related false positive: comparing sets ignores `ORDER BY`.
 - *Why do the LLMs need evidence written by people?* Without it the model must guess what a coded value means, such as which account type is eligible for a loan. In a real deployment someone has to write that knowledge down, and it is part of the cost.
-- *Is 55% good enough to use?* For a person who cannot check SQL, a wrong answer that looks plausible is risky. The paper's answer to its own title question is "not yet".
+- *Is 55% good enough to use?* For a person who cannot check SQL, a wrong answer that looks plausible is risky. Li et al.'s answer to their title question is "not yet".
 - *Why SQLite?* BIRD provides its databases as SQLite files, which are easy to distribute. The authors note two drawbacks: it is hard to fetch query execution plans from SQLite for precise efficiency measurement, and its SQL dialect differs from other systems. PostgreSQL and MySQL versions of BIRD are their future work.
 
 The three papers placed models at three boxes of the map. Real products connect LLMs and databases in more ways than these three, and the survey of Yan et al. (2025) maps them.
@@ -706,7 +703,7 @@ On the map, Part 4 is the frame around the whole system.
 
 **Takeaway:** A DBMS gives exact answers, transactions and fast plans over structured data; an LLM reads and writes language and unstructured data but is slow, opaque and can be wrong; products combine them to get both.
 
-Why connect the two at all? Yan et al. call them complementary and expect a company to run them side by side as "dual infrastructures": each is strong where the other is weak.
+Why connect the two at all? Yan et al. call them complementary and expect organizations to run them side by side as "dual infrastructures", combining structured query execution with natural-language understanding.
 
 > **Read after the video.** Yan et al. compare the two side by side (their Table 1). A DBMS stores structured data, answers SQL with low latency through optimized plans, guarantees atomic, consistent, isolated and durable (ACID) transactions, and its plans can be inspected. An LLM handles text, documents and images, talks in natural language and generalizes from examples, but its latency is higher, its reasoning is opaque, and it cannot update a fact without retraining or retrieval (looking up documents and placing them in the prompt).
 
@@ -740,7 +737,7 @@ Which strategy should a team pick? The survey answers with five factors. Real-ti
 
 ### 4.4 Open problems of integration
 
-**Takeaway:** An LLM operator inside a query plan has a cost that no optimizer knows how to estimate, and an LLM in control loses the guarantees of the DBMS.
+**Takeaway:** Traditional optimizers cannot estimate the cost of an LLM operator inside a query plan, and an LLM in control loses the guarantees of the DBMS.
 
 The survey ends with open problems, and two connect to the papers of this lecture. First, a DB-first design puts LLM calls inside query plans. Such an operator is slow, its cost varies, and its output is not deterministic, so a traditional cost model cannot place it in a join order: the problem that Bao addressed for ordinary operators returns in a harder form. Second, an LLM-first design gives up the optimizer and the declarative control of SQL, so correctness, efficiency and even completeness of an answer are hard to guarantee: the gap that BIRD measured becomes the risk of the whole system.
 
@@ -756,13 +753,13 @@ The survey ends with open problems, and two connect to the papers of this lectur
 |---|---|---|---|
 | Place on the map | Storage and access methods | Optimizer | Interface |
 | T1. What does the model predict? | The position of a key: the CDF times N | The run time of the plan of each hint set | A whole SQL query from question, schema and evidence |
-| T2. What limits the damage? | Stored error bounds and a local search; a B-tree fallback | The optimizer builds every candidate, so every choice is a valid plan; bad hint sets stop being tried | Little: a failed run, or a plausible wrong result that nothing checks; evidence written by specialists helps |
+| T2. What limits the damage? | Stored error bounds and a local search; a B-tree fallback | The optimizer builds every candidate, so every choice is a valid plan; bad hint sets stop being tried | Little: an error stops an invalid query, whereas a wrong result passes without a DBMS check; specialist evidence helps |
 | T3. Where does the signal come from? | The stored keys, free | One measured run time per executed query | Pretraining, prompts, or expensive human-written pairs |
 | Result in the paper | Up to about 3 times faster and up to two orders of magnitude smaller, on read-only data | Half the cloud cost in dollars of PostgreSQL's optimizer, a much shorter tail | 54.89% against 92.96% for humans |
 
 Table 3. The three papers on the guiding questions.
 
-Go back to the map one last time and climb it as we did. At the bottom, the learned index predicts one number, has the cheapest signal and the strongest guard, and gave the clearest win, in a narrow setting. One box up, Bao predicts which of the optimizer's own plans to run; each label costs a query execution, so it was built to learn from few labels and to keep the optimizer as its guard. At the top, the text-to-SQL model writes the whole query, and nothing behind it checks the result. Read the comparison as a pattern of three cases, not as a measured law: the three papers use different metrics (a speed-up, a cost ratio, an accuracy) on tasks of different difficulty. For a system designer, the pattern suggests putting a model where its errors are cheap to detect and to repair, and building the detection in.
+Go back to the map one last time and climb it as we did. At the bottom, the learned index predicts one number, has the cheapest signal and the strongest guard, and gave the clearest win, in a narrow setting. One box up, Bao predicts which of the optimizer's own plans to run; each label costs a query execution, so it was built to learn from few labels and to keep the optimizer as its guard. At the top, the text-to-SQL model writes the whole query, and no component in the DBMS checks whether the result answers the question. Because the three papers measure different metrics (a speed-up, a cost ratio, an accuracy) on tasks of different difficulty, this comparison shows a pattern across three cases. For a system designer, the pattern suggests putting a model where its errors are cheap to detect and repair and building the detection in.
 
 ### 5.2 Limits of learned components
 
@@ -796,18 +793,18 @@ Eight questions, one or two per part. The presenter reads the eight questions, y
 6. **Calculation.** Five predicted queries: numbers 1, 2 and 4 are correct, numbers 3 and 5 are wrong. The gold and predicted run times of the correct ones are (1 s, 1 s), (2 s, 0.5 s) and (4 s, 16 s). Compute EX and VES.
 7. **Multiple choice.** An LLM chat assistant is the main application. With no separate orchestration program, it decides on its own when to query a database and uses the rows in its answer. Which integration strategy of the survey fits best?
    A. DB-first. B. LLM-first. C. Middle layer. D. Pipe-connected.
-8. **Short answer.** Of the learned index, Bao and LLM text-to-SQL, which has the weakest guard against a wrong prediction, and why?
+8. **Short answer.** Of the learned index, Bao and LLM text-to-SQL, which has the weakest guard against a wrong prediction and why?
 
 ### Quiz answers
 
 1. **B.** Learned indexes belong to learned database design, and join-order selection to learned database optimization.
-2. $\hat p = 43/4 = 10.75$, the range is $[9.25, 12.75]$, so the search covers positions 10 and 11 (position 12 does not exist). Key 43 is at position 10. For a stored key the plain window suffices; the extra position is needed only for keys that are not stored.
-3. **B.** The top model routes; each expert fits the last mile of its own region. A is false: all models run on a CPU in the paper. C and D are not jobs of a model.
-4. **B.** Bao steers; the optimizer still chooses the join order and the operators within the hint set. Bao does not change cardinalities (C) or the SQL (D).
-5. The sampled model predicts H1 as fastest (1.8 s), so Bao runs H1. It takes 95.0 s while H0 takes 2.0 s, a regret of 93.0 s. Exploration has a price. Bao adds the 95-second run to its experience; after the next retraining (every 100 queries in the paper), the newly sampled model has seen this run and is unlikely to predict H1 as fastest for Qa again.
-6. EX $= 3/5 = 0.60$. The rewards are $\sqrt{1/1} = 1$, $\sqrt{2/0.5} = 2$ and $\sqrt{4/16} = 0.5$, so VES $= (1 + 2 + 0.5)/5 = 0.70$. VES is higher than EX here because one prediction beat the gold query.
-7. **B.** The LLM drives the work and the DBMS is its tool. The survey's categories overlap, and its middle-layer examples include tools that turn user intent into SQL; the stem rules out C by stating that no separate orchestration program exists.
-8. LLM text-to-SQL. The learned index checks its prediction with a local search inside stored error bounds, and Bao runs only plans that the optimizer built; a generated query that runs and returns a plausible wrong result is caught by nothing in the system.
+2. Because $\hat p = 43/4 = 10.75$ gives range $[9.25, 12.75]$, the search covers positions 10 and 11 (position 12 does not exist). Key 43 is at position 10. For a stored key the plain window suffices; the extra position is needed only for keys that are not stored.
+3. **B.** The top model routes each key to an expert that fits the fine detail of its own region. Option A is false because Kraska et al. run all models on a CPU. Sorting keys (C) and storing records (D) are not tasks of the index model.
+4. **B.** Bao steers the optimizer by picking a hint set; the traditional optimizer still chooses the join order and operators. Bao leaves cardinality estimates (C) and the SQL text (D) unchanged.
+5. The sampled model predicts H1 as fastest (1.8 s) and so Bao runs H1. It takes 95.0 s while H0 takes 2.0 s, giving a regret of 93.0 s from exploring an uncertain hint set. Bao adds the 95-second run to its experience after execution. After the next retraining (every 100 queries in the paper), the new model has seen this run and is unlikely to pick H1 as fastest for Qa again.
+6. EX $= 3/5 = 0.60$. The rewards are $\sqrt{1/1} = 1$, $\sqrt{2/0.5} = 2$ and $\sqrt{4/16} = 0.5$; VES is therefore $(1 + 2 + 0.5)/5 = 0.70$. VES is higher than EX here because one prediction beat the gold query.
+7. **B.** The LLM drives the work and the DBMS is its tool. The survey's categories overlap, and its middle-layer examples include tools that turn user intent into SQL. The stem rules out C because no orchestration program runs between them.
+8. LLM text-to-SQL. The learned index checks its prediction with a local search inside stored error bounds, and Bao runs only plans that the optimizer built. In contrast, a predicted query that runs and returns a wrong result passes without any DBMS check.
 
 ---
 
@@ -839,7 +836,7 @@ A B+ tree stores keys in leaf pages, linked in order, and builds inner pages tha
 
 ### A3. Hash tables and collisions
 
-A hash table stores each key in a slot chosen by a hash function $h(\text{key})$. Two keys with the same slot **collide**. With $n$ keys and $m$ slots and a random hash, the chance that a given slot stays empty is $(1 - 1/m)^n$. With $n = m$ this tends to $1/e \approx 0.368$, so about 36.8% of the slots stay empty and the same share of keys, about 36.8%, land in a slot that another key already holds. Collisions are resolved by a linked list per slot (separate chaining), by probing other slots, or by a second hash function (cuckoo hashing).
+A hash table stores each key in a slot chosen by a hash function $h(\text{key})$. Two keys with the same slot **collide**. With $n$ keys and $m$ slots and a random hash, the chance that a given slot stays empty is $(1 - 1/m)^n$. With $n = m$ this tends to $1/e \approx 0.368$, so about 36.8% of the slots stay empty and the same share of keys (about 36.8%) hash to a slot that another key already uses. Collisions are resolved by a linked list per slot (separate chaining), by probing other slots, or by a second hash function (cuckoo hashing).
 
 ### A4. Bloom filters
 
@@ -874,7 +871,7 @@ A **large language model** predicts the next **token** (a word piece) from the t
 - `JOIN ... ON` combines rows of two tables whose join columns match.
 - `COUNT(*)` and `AVG(x)` aggregate over the selected rows; `GROUP BY` aggregates per group.
 - `SUBSTR(s, 4)` returns the text from the fourth character on; `REPLACE(s, ',', '')` removes commas; `CAST(s AS REAL)` converts text to a number. SQLite converts text that does not start with a number to 0, which is why `AVG` over `'US$57,500.00'` returns 0.
-- A subquery `x IN (SELECT ...)` and `EXISTS (SELECT 1 ... WHERE ...)` can express the same condition; their run times can differ a lot, as BIRD's coach example shows (22.4 s against 4.0 s).
+- A subquery `x IN (SELECT ...)` and `EXISTS (SELECT 1 ... WHERE ...)` express the same condition. Their run times can differ widely, as BIRD's coach example shows (22.4 s against 4.0 s).
 
 ---
 
@@ -931,8 +928,8 @@ Tables 1, 2 and 3 are tables in this file, to be rebuilt as native PowerPoint ta
 ## References
 
 - Kraska, T., Beutel, A., Chi, E. H., Dean, J., and Polyzotis, N. (2018). The Case for Learned Index Structures. *Proceedings of the 2018 International Conference on Management of Data (SIGMOD)*.
-- Li, G., Zhou, X., and Cao, L. (2021). AI Meets Database: AI4DB and DB4AI. *Proceedings of the 2021 International Conference on Management of Data (SIGMOD)*, tutorial. In the text: Li, Zhou and Cao (2021); in figure credits: Li et al. (2021).
-- Marcus, R., Negi, P., Mao, H., Tatbul, N., Alizadeh, M., and Kraska, T. (2021). Bao: Making Learned Query Optimization Practical. *Proceedings of the 2021 International Conference on Management of Data (SIGMOD)*. The course file is the preprint "Bao: Learning to Steer Query Optimizers" (2020).
+- Li, G., Zhou, X., and Cao, L. (2021). AI Meets Database: AI4DB and DB4AI. *Proceedings of the 2021 International Conference on Management of Data (SIGMOD)*, tutorial.
+- Marcus, R., Negi, P., Mao, H., Tatbul, N., Alizadeh, M., and Kraska, T. (2021). Bao: Making Learned Query Optimization Practical. *Proceedings of the 2021 International Conference on Management of Data (SIGMOD)*. Preprint: "Bao: Learning to Steer Query Optimizers" (2020).
 - Li, J., Hui, B., Qu, G., et al. (2023). Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs. *Advances in Neural Information Processing Systems (NeurIPS) 36*.
 - Yan, Z., Yuan, G., Guo, Q., and Lu, J. (2025). DBMS-LLM Integration Strategies in Industrial and Business Applications: Current Status and Future Challenges. *VLDB 2025 Workshop GUIDE-AI*.
 - Zhou, X., He, J., Zhou, W., Chen, H., Tang, Z., Zhao, H., Tong, X., Li, G., et al. (2025). A Survey of LLM × DATA. arXiv preprint.

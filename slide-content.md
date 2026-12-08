@@ -39,11 +39,11 @@ The video shows the slides from the title slide to the closing slide. The slides
 
 ## Rules for the build
 
-- Take every number on a slide exactly as this file gives it. This file takes its numbers from the backbone, so the two must agree. If they differ, the backbone is correct.
+- Take every number on a slide exactly as this file gives it. Because this file takes its numbers from the backbone, the two must agree. If they differ, the backbone is correct.
 - Enter each equation, written here in LaTeX between `$` signs, with the PowerPoint equation editor.
 - Leave each placeholder in angle brackets (`<session date>`, `<feedback form link>`) as it is. The team fills it in before the export.
 - Put the speaker notes of a slide in the notes field of that slide. The notes are the script of the video.
-- Start the notes of the first slide of a unit with the full takeaway line of that unit, then add the range that the Notes field gives; when the range already starts with the takeaway, do not repeat it. The presenter speaks the takeaway, and the timing counts it.
+- Start the notes of a unit's first slide with its full takeaway line and then add the range from the Notes field. Do not repeat the takeaway when the range already starts with it. The presenter speaks the takeaway, and the timing counts it.
 - Leave out of the notes every block marked **Read after the video** and the text of each figure block. These go on the slides of the section "Read after the video" and on the slide itself.
 
 ## Video section
@@ -81,7 +81,7 @@ From the title slide to the closing slide. The video shows these slides.
 
 ### Slide 03 · 0.1 · Bullets
 
-- **Title:** A learned component adapts to your data and can be faster, and can also be wrong
+- **Title:** A learned component adapts to your data; it can be faster but can also be wrong
 - **Body:**
   - Keys 1 to 100 million: key 1,000,009 is at position 1,000,008.
   - A B-tree with 100 keys per page still walks four levels.
@@ -115,7 +115,7 @@ From the title slide to the closing slide. The video shows these slides.
 - **Title:** Machine learning enters a DBMS in five groups: configuration, optimization, design, monitoring and security
 - **Body:**
   - Learned configuration: tunes knobs, advises indexes and materialized views.
-  - Learned optimization: cardinalities, costs, join orders, or the whole optimizer.
+  - Learned optimization: cardinalities, costs, join orders or the whole optimizer.
   - Learned design: learned indexes, data structures, transaction scheduling.
   - Learned monitoring and security: performance, slow queries, sensitive data, SQL injection.
 - **Figure:** `main-content-work/figures/F1_dbms_map.png`, figure left 60% (full size, left column highlighted), bullets right · Credit: "Adapted from Li et al. (2021), Figure 1; Zhou et al. (2025), Figures 1 and 8; Yan et al. (2025), Figure 2."
@@ -130,7 +130,7 @@ From the title slide to the closing slide. The video shows these slides.
   - LLM for data (LLM4DATA): data manipulation, data analysis (NL2SQL), system optimization.
   - Yan et al. add the executor: an LLM runs inside a query.
   - LLM-based optimizers can need minutes per query; traditional ones need milliseconds.
-  - Index: storage. Bao: optimizer. BIRD: interface. Yan et al.: whole system.
+  - The four papers map to storage (learned index), the optimizer (Bao), the interface (BIRD) and the whole system (Yan et al.).
 - **Notes:** §0.4 narration, first part, from "Large language models (LLMs) enter" to "then the whole system."
 - **Video min:** 1.6
 - **Presenter:** C
@@ -165,7 +165,7 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** A B-tree maps a key to a page: a position prediction with an error of at most one page
 - **Body:**
-  - A B-tree takes a key and returns a page, not the exact position.
+  - A B-tree maps a key to a page, inside which a local search finds the exact position.
   - Regression model: minimum error 0, maximum error the page size.
   - Any model with a similar error guarantee can replace the B-tree.
   - Setting: read-only, in-memory sorted array of fixed-size records.
@@ -185,16 +185,16 @@ From the title slide to the closing slide. The video shows these slides.
 ### Slide 11 · A1 · Answer
 
 - **Title:** Answer to check Q1
-- **Body:** The minimum error is 0 and the maximum error is the page size, 100 positions: the tree says "the key is in this page". A lookup visits $\log_{100}(10^8) = 4$ levels: 100 million, 1 million, 10,000, 100, then the record.
+- **Body:** The minimum error is 0 and the maximum error is the page size, 100 positions: the tree says "the key is in this page". A lookup visits $\log_{100}(10^8) = 4$ levels: 100 million, 1 million, 10,000 and 100 before reaching the record.
 - **Notes:** The answer to Q1 from "Answers to the checks of Part 1", from "The minimum error is 0" to "then the record."
 - **Video min:** 0.4
 - **Presenter:** A
 
 ### Slide 12 · 1.2 · Equation + bullets
 
-- **Title:** A key's position is N times the fraction of keys below it, so an index models the CDF
+- **Title:** A key's position equals N times the fraction of keys below it; an index therefore models the CDF
 - **Body:**
-  - $p = F(\text{key}) \cdot N$, with $F$ the empirical CDF and $N$ the number of keys.
+  - $p = F(\text{key}) \cdot N$, where $F$ is the empirical CDF and $N$ is the number of keys.
   - The position of key 34 is 7: seven keys are smaller.
 - **Table:**
 
@@ -209,13 +209,13 @@ From the title slide to the closing slide. The video shows these slides.
 
 ### Slide 13 · 1.2-2 · Figure + bullets
 
-- **Title:** One straight line fits the twelve keys only roughly, because the keys form two clusters
+- **Title:** One straight line fits the twelve keys only roughly because the keys form two clusters
 - **Body:**
   - Model line $\hat p = \text{key}/4$ lies close to the least-squares line.
   - Least squares: $\hat p = 0.208 \cdot \text{key} + 0.735$.
-  - Two clusters, 3 to 12 and 30 to 46: no line fits all points.
+  - Because the keys form two clusters (3 to 12 and 30 to 46), no single line fits all points.
 - **Figure:** `main-content-work/figures/F3_cdf_line.png`, figure left 60%, bullets right · Credit: "Made for this lecture."
-- **Notes:** §1.2 narration, second part, from "For the twelve keys, a least-squares" to "deals with that gap."
+- **Notes:** §1.2 narration, second part, from "For the twelve keys, a least-squares" to "shrinks that gap."
 - **Video min:** 0.8
 - **Presenter:** A
 
@@ -225,7 +225,7 @@ From the title slide to the closing slide. The video shows these slides.
 - **Body:**
   - Error $e = p - \hat p$: $e_{\min} = -1.5$, $e_{\max} = +2$.
   - Every stored key lies between $\hat p - 1.5$ and $\hat p + 2$.
-  - Key 34: $\hat p = 8.5$, so positions 7 to 10.
+  - For key 34, $\hat p = 8.5$ gives search positions 7 to 10.
   - Binary search: 2 comparisons, against 4 over all twelve keys.
 - **Table:**
 
@@ -241,12 +241,12 @@ From the title slide to the closing slide. The video shows these slides.
 
 ### Slide 15 · 1.3-2 · Figure + bullets
 
-- **Title:** The window also works for an absent key after one extra position, because the line is monotonic
+- **Title:** The window also works for an absent key after one extra position because the line is monotonic
 - **Body:**
   - Key 34: prediction 8.5, search positions 7 to 10, true position 7.
   - Absent key 13: its lower bound (first key at least 13) is key 30 at position 6, outside window 2 to 5.
-  - Repair for absent keys: one more position, here positions 2 to 6.
-  - Valid because the line is monotonic: a larger key never gets a smaller prediction.
+  - Adding one extra position to the upper end repairs absent keys, giving positions 2 to 6.
+  - This repair holds because the model line is monotonic: a larger key never gets a smaller prediction.
 - **Figure:** `main-content-work/figures/F4_error_window.png`, figure left 60%, bullets right · Credit: "Made for this lecture."
 - **Notes:** §1.3 narration, second part, from "Look up key 34." to "the repairs that the paper suggests."
 - **Video min:** 1.3
@@ -258,7 +258,7 @@ From the title slide to the closing slide. The video shows these slides.
 - **Body:**
   - 200 million log records, two layers of 32 neurons: about 80,000 ns per prediction.
   - A B-tree lookup took about 300 ns; binary search over the array about 900.
-  - Three reasons: TensorFlow overhead, a hard last mile, every weight used each time.
+  - The slowdown comes from TensorFlow call overhead, the irregular last mile and multiplying every weight on each lookup.
   - Zoomed to 40 keys, the CDF becomes a staircase of irregular steps.
 - **Figure:** `main-content-work/figures/F5_cdf_zoom.png`, figure full width, bullets below · Credit: "Adapted from Kraska et al. (2018), Figure 2. Synthetic data."
 - **Notes:** §1.5 narration (not the Read after the video block), from "The authors first tried" to "need a different design."
@@ -270,7 +270,7 @@ From the title slide to the closing slide. The video shows these slides.
 - **Title:** A recursive model index uses a top model to pick one simple expert model, and the expert predicts the position
 - **Body:**
   - $j = \left\lfloor \frac{M \cdot \hat p_1}{N} \right\rfloor$ picks the expert of the next stage.
-  - Stage 1 is $\hat p_1 = \text{key}/4$, with $M = 2$ experts.
+  - Stage 1 uses $\hat p_1 = \text{key}/4$ and routes keys to $M = 2$ experts.
   - Key 3 goes to expert 0 ($j = 0$); key 30 goes to expert 1 ($j = 1$).
   - Keys below 24 go to expert 0, keys above to expert 1.
 - **Figure:** `main-content-work/figures/F6_rmi.png`, figure left 60%, bullets right · Credit: "Adapted from Kraska et al. (2018), Figure 3."
@@ -283,7 +283,7 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** Two experts cut the error range from 3.5 positions to below one position
 - **Body:**
-  - One line: error range 3.5 positions. Each expert: below one position.
+  - The single line had an error range of 3.5 positions, whereas each expert stays below one position.
   - Key 34: expert 1 predicts 7.20, window $[6.83, 7.38]$, one position checked.
 - **Figure:** `main-content-work/figures/F7_line_vs_rmi.png`, figure full width at top, then the table below, bullets at the bottom · Credit: "Made for this lecture."
 - **Table:**
@@ -309,18 +309,18 @@ From the title slide to the closing slide. The video shows these slides.
 ### Slide 20 · A2 · Answer
 
 - **Title:** Answer to check Q2
-- **Body:** Stage 1 predicts $41/4 = 10.25$, and $\lfloor 2 \cdot 10.25 / 12 \rfloor = \lfloor 1.708 \rfloor = 1$, so expert 1 handles the key. Expert 1 predicts $0.31 \cdot 41 - 3.34 = 9.37$, the window is $[9.00, 9.55]$, and the search checks only position 9, where key 41 is.
+- **Body:** Stage 1 predicts $41/4 = 10.25$ and computes $\lfloor 2 \cdot 10.25 / 12 \rfloor = \lfloor 1.708 \rfloor = 1$; expert 1 therefore handles the key. Expert 1 predicts $0.31 \cdot 41 - 3.34 = 9.37$ with window $[9.00, 9.55]$, and the search checks only position 9 (key 41).
 - **Notes:** The answer to Q2 from "Answers to the checks of Part 1", from "Stage 1 predicts" to "where key 41 is."
 - **Video min:** 0.5
 - **Presenter:** A
 
 ### Slide 21 · 1.7 · Bullets
 
-- **Title:** A small B-tree replaces any expert with a large worst error, so the index is never much worse than a B-tree
+- **Title:** A small B-tree replaces any expert with a large worst error; the index is therefore never much worse than a B-tree
 - **Body:**
-  - Train stage 1 on all keys, then each model on its routed keys.
+  - Train stage 1 on all keys and then train each expert on its routed keys.
   - Last-stage model with maximum absolute error above a threshold becomes a B-tree.
-  - Worst case: all experts become B-trees, almost exactly a B-tree.
+  - In the worst case, every expert becomes a B-tree and the hybrid behaves almost like a standard B-tree.
 - **Notes:** §1.7 narration (not the Read after the video block), from "What happens if one region" to "almost exactly a B-tree."
 - **Video min:** 0.9
 - **Presenter:** A
@@ -350,9 +350,9 @@ From the title slide to the closing slide. The video shows these slides.
 - **Title:** The gains hold for read-only data; inserts remain an open problem
 - **Body:**
   - Gains hold for read-only, in-memory, sorted integer keys.
-  - No insert tested: an insert can shift many positions and change the distribution.
+  - Kraska et al. did not test inserts because an insert can shift many positions and change the key distribution.
   - Data spread over disk pages breaks the assumption of one contiguous array.
-  - The authors claim only "an entirely new research direction".
+  - Kraska et al. present learned indexes as "an entirely new research direction".
 - **Notes:** §1.8 narration, second part, from "These gains hold" to "an entirely new research direction\"."
 - **Video min:** 0.7
 - **Presenter:** A
@@ -369,7 +369,7 @@ From the title slide to the closing slide. The video shows these slides.
 | T2. What limits the damage? | The stored minimum and maximum error and a local search; a B-tree replaces any expert whose error is too large; for learned Bloom filters (read after the video), an overflow Bloom filter |
 | T3. Where does the signal come from? | The stored keys themselves: each key's position is its label, so training data costs nothing. The learned Bloom filter also needs non-keys, taken from past queries |
 
-- **Notes:** Closing bridge paragraph of Part 1, from "The keys taught the index for free" to "one box up on the map." Unit 1.11 has no takeaway or narration; the answers to the checks and the discussion-board questions are on slides A1, A2 and B1.
+- **Notes:** Closing bridge paragraph of Part 1, from "The sorted keys supply training labels" to "one box up on the map." Unit 1.11 has no takeaway or narration; the answers to the checks and the discussion-board questions are on slides A1, A2 and B1.
 - **Video min:** 0.5
 - **Presenter:** A
 
@@ -389,7 +389,7 @@ From the title slide to the closing slide. The video shows these slides.
 - **Body:**
   - PostgreSQL `EXPLAIN ANALYZE` prints the estimated and the actual rows of each node
   - The cost model runs on estimated rows, the cardinalities
-  - Lab query q1: five filters on orders all follow from one warehouse, yet are multiplied as if independent
+  - In lab query q1, five filters on orders follow from one warehouse yet PostgreSQL multiplies them as if independent
   - `SET enable_nestloop = off` leads to hash joins, which run faster for this query
 - **Figure:** `main-content-work/figures/F11_explain_analyze.png`, figure full width, bullets below · Credit: "Made for this lecture from the PostgreSQL plans of the lab."
 - **Notes:** §2.1 narration, first two paragraphs, from 'You have seen `EXPLAIN` in PostgreSQL' to 'the figure prints both execution times.'
@@ -402,9 +402,9 @@ From the title slide to the closing slide. The video shows these slides.
 - **Title:** The same switch makes one query 3 times faster and another almost 50 times slower
 - **Body:**
   - Bao's Figure 1: JOB, 113 queries over the IMDb movie database
-  - Two invented queries, three hint sets, times in seconds
+  - The table below compares three hint sets on two invented queries (run times in seconds)
   - Qb: H1 is 3 times faster; Qa: 47.5 times slower
-  - No single hint set is best, so the choice depends on the query
+  - Because no single hint set is best, the choice depends on the query
 - **Figure:** `main-content-work/figures/F12_loop_join_hint.png`, figure top, table below, bullets right of the table · Credit: "Data from Marcus et al. (2021), Section 1."
 - **Table:**
 
@@ -414,17 +414,17 @@ From the title slide to the closing slide. The video shows these slides.
   | Qb (rows under-estimated; the loop join is wrong) | 30.0 | 10.0 | 33.0 |
 
   (native PowerPoint table, reproduced exactly)
-- **Notes:** §2.1 narration, remaining paragraphs, from 'So is switching nested loops off a fix?' to 'the choice has to depend on the query.' (the sentence that introduces the table is included)
+- **Notes:** §2.1 narration, remaining paragraphs, from 'Is switching nested loops off a general fix?' to 'the choice has to depend on the query.' (the sentence that introduces the table is included)
 - **Video min:** 1.1
 - **Presenter:** B
 - **Build note:** Place F12 in the upper half at reduced height, the table below it; keep the table text at 14 pt or more.
 
 ### Slide 28 · 2.2 · Bullets
 
-- **Title:** Earlier learned optimizers needed days of training, broke on change, and picked plans 100 times slower
+- **Title:** Earlier learned optimizers needed days of training, broke on change and picked plans 100 times slower
 - **Body:**
   - Earlier systems replaced the cardinality estimator or the whole optimizer
-  - Cause: each system had to relearn everything the optimizer already knew
+  - Because each system replaced the optimizer, it had to relearn everything the traditional optimizer already knew
 - **Notes:** §2.2 narration, from 'Earlier systems trained models' to 'everything the optimizer already knew.' (the Read after the video block is not included)
 - **Video min:** 0.5
 - **Presenter:** B
@@ -436,7 +436,7 @@ From the title slide to the closing slide. The video shows these slides.
   - A hint is a boolean flag, such as "disable nested-loop joins"
   - In PostgreSQL, hints are planner settings such as `enable_nestloop`
   - A hint set is a valid combination of flags; Bao's experiments use 48
-  - Choice stays small: 48 plans; mixing plans over 5 relations gives on the order of $48 \cdot 2^5 = 1{,}536$
+  - Selecting one hint set keeps the choice to 48 plans, whereas mixing plan pieces across 5 relations gives on the order of $48 \cdot 2^5 = 1{,}536$ options
 - **Notes:** §2.3 narration, from 'Bao takes the opposite position.' to 'options for a query over 5 relations.' (the Read after the video block is not included)
 - **Video min:** 2.0
 - **Presenter:** B
@@ -464,7 +464,7 @@ From the title slide to the closing slide. The video shows these slides.
 ### Slide 32 · A3 · Answer
 
 - **Title:** Answer to check Q3
-- **Body:** Always H0: regret 0 on Qa (H0 is best there) and 20 seconds on Qb, total 20. H1: 93 on Qa and 0 on Qb, total 93. H2: 0.1 on Qa and 23 on Qb, total 23.1. H0 has the smallest total, yet it still loses 20 seconds on every run of Qb; choosing per query, H0 for Qa and H1 for Qb, has regret 0.
+- **Body:** Always H0: regret 0 on Qa (H0 is best there) and 20 seconds on Qb, total 20. H1: 93 on Qa and 0 on Qb, total 93. H2: 0.1 on Qa and 23 on Qb, total 23.1. H0 has the smallest total yet still loses 20 seconds on every run of Qb. Choosing per query (H0 for Qa and H1 for Qb) gives regret 0.
 - **Notes:** "Answers to the checks of Part 2", Q3 answer, from 'Always H0: regret 0 on Qa' to 'has regret 0.' (read aloud)
 - **Video min:** 0.5
 - **Presenter:** B
@@ -472,7 +472,7 @@ From the title slide to the closing slide. The video shows these slides.
 
 ### Slide 33 · 2.5a · Table + bullets
 
-- **Title:** Thompson sampling draws a model at random: hint sets that might be best get tried, clearly bad ones stop
+- **Title:** Thompson sampling draws a model at random, trying hint sets that might be best while dropping clearly bad ones
 - **Body:**
   - Exploitation: run the plan that looks fastest so far
   - Exploration: sometimes run another plan, since the experience may be wrong
@@ -498,8 +498,8 @@ From the title slide to the closing slide. The video shows these slides.
 - **Body:**
   - Mean regret in seconds: H0 1,000, greedy 297, Thompson sampling 103
   - Greedy locked onto a worse hint set in 24.5% of simulations
-  - Thompson sampling: 0.3% still losing at the end
-  - A simulation with invented run times, not Bao's results
+  - Thompson sampling left only 0.3% of simulations still losing at the end
+  - A toy simulation with invented run times shows the mechanism; Bao's benchmark results follow later
 - **Figure:** `main-content-work/figures/F13_bandit_regret.png`, figure left 60%, bullets right · Credit: "Made for this lecture (simulation)."
 - **Notes:** §2.5b narration, from 'Does exploration always pay?' through the end of the paragraph that begins 'Always running the default costs 2 seconds on every run' (the Read after the video block is not included)
 - **Video min:** 1.9
@@ -507,11 +507,11 @@ From the title slide to the closing slide. The video shows these slides.
 
 ### Slide 35 · 2.6 · Figure + bullets
 
-- **Title:** Bao encodes each plan as a binary tree of short vectors, with no table or column names
+- **Title:** Bao encodes each plan as a binary tree of short vectors without table or column names
 - **Body:**
   - Binarization: each one-child node gets an empty null right child
   - Vectorization: operator one-hot plus the optimizer's cardinality and cost estimates
-  - No table or column names, so a schema change does not invalidate the model
+  - Because the vectors leave out table and column names, a schema change does not invalidate the model
 - **Figure:** `main-content-work/figures/F14_plan_vectors.png`, figure full width, bullets below · Credit: "Adapted from Marcus et al. (2021), Figures 3 and 4."
 - **Notes:** §2.6 narration, from 'To predict the run time of a plan' to 'the estimates change with it.' (the Read after the video block is not included)
 - **Video min:** 1.2
@@ -523,7 +523,7 @@ From the title slide to the closing slide. The video shows these slides.
 - **Body:**
   - A filter looks at a node and its two children
   - $\text{ReLU}(W_p x_{\text{parent}} + W_l x_{\text{left}} + W_r x_{\text{right}} + b)$
-  - Three stacked layers, then dynamic pooling
+  - Three stacked convolution layers feed into dynamic pooling
   - Two fully connected layers output the predicted run time
 - **Figure:** `main-content-work/figures/F15_tree_conv.png`, figure left 60%, bullets right · Credit: "Adapted from the description in Marcus et al. (2021), Section 3.1.2 and Figure 5."
 - **Notes:** §2.7 narration, from 'An experienced engineer reads a plan' to 'to output the predicted run time.' (the Read after the video block is not included)
@@ -536,7 +536,7 @@ From the title slide to the closing slide. The video shows these slides.
 - **Title:** Bao plans once per hint set, runs a Thompson-sampled plan, retrains every n queries
 - **Body:**
   - Retrain every $n = 100$ queries on the last $k = 2000$ results
-  - Between retrainings the same sampled model stays, so a bad choice can repeat
+  - Between retrainings Bao keeps the same sampled model; a bad choice can therefore repeat
 - **Figure:** `main-content-work/figures/F16_bao_loop.png`, figure full width, bullets below · Credit: "Adapted from Marcus et al. (2021), Figure 2."
 - **Notes:** §2.8 narration, from 'Classical Thompson sampling draws a new model' to 'until the next retraining.' (the Read after the video block is not included)
 - **Video min:** 0.7
@@ -546,10 +546,10 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** Bao halved cloud cost and cut 99th-percentile latency from 130 s to under 20 s
 - **Body:**
-  - IMDb, N1-16 machine: cost $4.60 to $2.20, 52% lower including the GPU
-  - From a cold start: matched PostgreSQL within an hour, beat it within two
-  - Q-error $\max(x/y, y/x) - 1$ (prediction $x$, true time $y$) peaked at 300%, no catastrophic plans
-  - Limits: needs many queries to learn from, a GPU, and a cost-based optimizer accepting hints
+  - On IMDb (N1-16 machine), cloud cost fell from $4.60 to $2.20, 52% lower including the GPU
+  - From a cold start, Bao matched PostgreSQL within an hour and beat it within two
+  - Q-error $\max(x/y, y/x) - 1$ (prediction $x$, true time $y$) peaked at 300% with no catastrophic plans
+  - Bao needs many queries to learn from, a GPU for training and a cost-based optimizer that accepts hints
 - **Figure:** `main-content-work/figures/F17_bao_results.png`, figure left 60%, bullets right · Credit: "Data from Marcus et al. (2021), Section 5.2 and Table 2."
 - **Notes:** §2.9 narration, all paragraphs, from 'The experiments run three workloads' to 'a cost-based optimizer that accepts hints.' (the Read after the video block is not included)
 - **Video min:** 1.4
@@ -608,7 +608,7 @@ From the title slide to the closing slide. The video shows these slides.
   - $$Y = f(Q, D, K \mid \theta)$$
   - $Q$ question, $D$ database, $K$ external knowledge evidence, $Y$ SQL query, $\theta$ model parameters
   - Example: "What is the average salary of employees whose performance is poor?"
-  - A text-to-SQL system writes the query; GPT-4 writes SQL well enough
+  - A text-to-SQL system writes the query; LLMs such as GPT-4 write SQL accurately enough for product features
 - **Notes:** §3.1 Takeaway and narration, from "Text-to-SQL turns a question" to "the parameters of the model $f$." (the paragraph "A manager asks" and the paragraph "Li et al. state the task as a function" with its equation and "where" sentence).
 - **Video min:** 0.8
 - **Presenter:** C
@@ -619,7 +619,7 @@ From the title slide to the closing slide. The video shows these slides.
 - **Title:** The example database of Part 3 has two tables and a salary column stored as text
 - **Body:**
   - `salary` is stored as text, in the form `US$57,500.00`
-  - Real databases are full of such values
+  - Production databases often store numeric values in formatted text like this
 - **Table:** Two tables, reproduced in full (native PowerPoint tables, the schema table above the employee table):
 
   | Table | Columns |
@@ -635,7 +635,7 @@ From the title slide to the closing slide. The video shows these slides.
   | 4 | Tran | US$42,000.00 | Poor | 3 (Analyst) |
   | 5 | Nguyen | US$75,000.00 | Excellent | 3 (Analyst) |
 
-- **Notes:** §3.1 narration, from "Our running example for Part 3" to "Real databases are full of such values."
+- **Notes:** §3.1 narration, from "Our running example for Part 3" to "formatted text like this."
 - **Video min:** 0.7
 - **Presenter:** C
 - **Build note:** Table full width, bullets below. Table text at 14 pt.
@@ -644,7 +644,7 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** Spider accuracy rose from 53.5% to 85.3%, but BIRD adds dirty values, outside knowledge and efficiency
 - **Body:**
-  - Spider is the most widely used earlier text-to-SQL benchmark; the two numbers are its best execution accuracy three years apart
+  - Spider is the most widely used earlier text-to-SQL benchmark; those scores show its best execution accuracy three years apart
   - Spider databases average about 2,000 rows each; BIRD's average 549,000
 - **Table:** Table 1 of main-content.md §3.2, reproduced in full (native PowerPoint table), label "Table 1." Credit: "Adapted from Li et al. (2023), Figure 1."
 
@@ -714,7 +714,7 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** A slow correct prediction lowers VES but not EX: on four predictions, EX is 0.5 and VES is 0.375
 - **Body:**
-  - Two of four predictions are correct, so $\text{EX} = 2/4 = 0.5$
+  - Because two of four predictions are correct, $\text{EX} = 2/4 = 0.5$
   - $\text{VES} = (1 + 0.5)/4 = 0.375$
   - Question 4 is right but four times slower: VES takes half its credit away
 - **Table:** Table 2 of main-content.md §3.4, reproduced in full (native PowerPoint table), label "Table 2. Four predicted queries on the employee database." Credit: "Made for this lecture."
@@ -735,7 +735,7 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** Check Q5
 - **Body:**
-  - Suppose the model fixes question 2 by using the correct salary conversion, with the same run time as the gold query. What are the new EX and VES? What would the reward of question 4 be if its predicted query ran in 0.45 s instead of 3.60 s?
+  - Suppose the model fixes question 2 with the correct salary conversion at the same run time as the gold query. What are the new EX and VES? What would the reward of question 4 be if its predicted query ran in 0.45 s instead of 3.60 s?
   - Pause the video and answer
 - **Notes:** §3.4 Check Q5, from "Suppose the model fixes question 2" to "instead of 3.60 s?"
 - **Video min:** 0.2
@@ -746,9 +746,9 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** Answer to check Q5
 - **Body:**
-  - Three of four are correct, so $\text{EX} = 3/4 = 0.75$.
+  - Because three of four predictions are correct, $\text{EX} = 3/4 = 0.75$.
   - The VES is $(1 + 1 + 0 + 0.5)/4 = 0.625$.
-  - With 0.45 s, question 4 would earn $\sqrt{0.90/0.45} = \sqrt 2 = 1.414$, more than 1, because it beats the gold query.
+  - At 0.45 s, question 4 scores $\sqrt{0.90/0.45} = \sqrt 2 = 1.414$ (above 1) because it beats the gold query.
 - **Notes:** "Answers to the checks of Part 3", Q5, from "Three of four are correct" to "beats the gold query."
 - **Video min:** 0.4
 - **Presenter:** C
@@ -772,7 +772,7 @@ From the title slide to the closing slide. The video shows these slides.
 - **Body:**
   - Wrong schema linking: a question word tied to the wrong column or table
   - Misunderstood database content: a column placed in a table that lacks it
-  - Misunderstood evidence: the right hint, misused
+  - Misunderstood evidence: the model received the right hint and applied it wrongly
 - **Figure:** `main-content-work/figures/F19_bird_errors.png`, left 60% · Credit: "Data from Li et al. (2023), Section 6.6."
 - **Notes:** §3.6 Takeaway and narration, from "In 500 sampled ChatGPT errors" to "ranking or arithmetic."
 - **Video min:** 1.5
@@ -797,7 +797,7 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** Answer to check Q6
 - **Body:**
-  - (a) Misunderstood database content: `positiontitle` belongs to `position`, and `employee` has no such column, so the model recalled the structure wrongly, as in the paper's example of a column placed in the wrong table.
+  - (a) Misunderstood database content: because `positiontitle` belongs to `position` and `employee` has no such column, the model recalled the structure wrongly (like the paper's example of a column in the wrong table).
   - (b) Wrong schema linking: the columns exist, but the model tied the word "performance" to `salary` instead of `performance`.
   - (c) Misunderstood evidence: the evidence said "eligible means Excellent", and the query used "not Poor".
 - **Notes:** "Answers to the checks of Part 3", Q6, from "(a) Misunderstood database content" to "the query used "not Poor"."
@@ -814,10 +814,10 @@ From the title slide to the closing slide. The video shows these slides.
   | Question | LLM text-to-SQL (BIRD) |
   |---|---|
   | T1. What does the model predict? | A whole SQL query, from the question, the schema and the evidence |
-  | T2. What limits the damage? | The weakest of the three: the query either does not run, or it runs and returns a result that nothing checks; evidence written by specialists reduces errors. GPT-4 reaches 54.89% against 92.96% for humans |
+  | T2. What limits the damage? | The weakest of the three: the query either stops with an error or returns a result that the DBMS does not check against user intent; specialist evidence reduces errors. GPT-4 reaches 54.89% against 92.96% for humans |
   | T3. Where does the signal come from? | Pretraining on text and code, examples in the prompt, or fine-tuning on question-SQL pairs written by people, which are expensive |
 
-- **Notes:** §3.8 has no Takeaway; the slide carries the closing bridge paragraph of Part 3, from "The three papers placed models at three boxes" to "the survey of Yan et al. (2025) maps them."
+- **Notes:** §3.8 has no Takeaway; the slide uses the closing bridge paragraph of Part 3, from "The three papers placed models at three boxes" to "the survey of Yan et al. (2025) maps them."
 - **Video min:** 0.2
 - **Presenter:** C
 - **Build note:** Table full width. The title is the unit heading because §3.8 has no Takeaway line.
@@ -840,7 +840,7 @@ From the title slide to the closing slide. The video shows these slides.
   - An LLM reads and writes language and unstructured data
   - An LLM is slow, opaque and can be wrong
   - Yan et al. expect companies to run both as "dual infrastructures"
-- **Notes:** §4.1 Takeaway and narration, from "A DBMS gives exact answers" to "where the other is weak." (the block "Read after the video" is not in the notes).
+- **Notes:** §4.1 Takeaway and narration, from "A DBMS gives exact answers" to "natural-language understanding." (the block "Read after the video" is not in the notes).
 - **Video min:** 0.4
 - **Presenter:** D
 
@@ -870,7 +870,7 @@ From the title slide to the closing slide. The video shows these slides.
 
 ### Slide 62 · 4.2-3 · Table + bullets
 
-- **Title:** The survey gives an example and lists weaknesses for each of the five strategies
+- **Title:** Each integration strategy sets which side controls execution and has different weaknesses
 - **Body:**
   - The survey calls its categories non-orthogonal: a real system often mixes two
 - **Table:** The strategy table of main-content.md §4.2, reproduced in full (native PowerPoint table). The second column is our summary of the survey's definitions.
@@ -890,13 +890,13 @@ From the title slide to the closing slide. The video shows these slides.
 
 ### Slide 63 · 4.4 · Bullets
 
-- **Title:** An LLM operator has a cost no optimizer knows how to estimate, and an LLM in control loses DBMS guarantees
+- **Title:** Traditional optimizers cannot estimate an LLM operator's cost, and an LLM in control loses DBMS guarantees
 - **Body:**
   - DB-first: an LLM operator is slow, variable in cost, non-deterministic
   - A traditional cost model cannot place it in a join order
   - LLM-first: gives up the optimizer and the declarative control of SQL
   - Correctness, efficiency and completeness of an answer are hard to guarantee
-- **Notes:** §4.4 Takeaway and narration, from "An LLM operator inside a query plan" to "the risk of the whole system."
+- **Notes:** §4.4 Takeaway and narration, from "Traditional optimizers cannot estimate" to "the risk of the whole system."
 - **Video min:** 1.0
 - **Presenter:** D
 
@@ -914,15 +914,15 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** In our reading, a learned component helps more when the system around it catches its mistakes
 - **Body:**
-  - Put a model where its errors are cheap to detect and to repair, and build the detection in
-  - A pattern of three cases with different metrics, not a measured law
+  - Put a model where its errors are cheap to detect and repair and build the detection in
+  - Because the three papers measure different metrics, this comparison shows a pattern across three cases
 - **Table:** Table 3 of main-content.md §5.1, reproduced in full (native PowerPoint table), label "Table 3. The three papers on the guiding questions." Credit: "Made for this lecture."
 
   | Question | Learned index | Bao | LLM text-to-SQL (BIRD) |
   |---|---|---|---|
   | Place on the map | Storage and access methods | Optimizer | Interface |
   | T1. What does the model predict? | The position of a key: the CDF times N | The run time of the plan of each hint set | A whole SQL query from question, schema and evidence |
-  | T2. What limits the damage? | Stored error bounds and a local search; a B-tree fallback | The optimizer builds every candidate, so every choice is a valid plan; bad hint sets stop being tried | Little: a failed run, or a plausible wrong result that nothing checks; evidence written by specialists helps |
+  | T2. What limits the damage? | Stored error bounds and a local search; a B-tree fallback | The optimizer builds every candidate, so every choice is a valid plan; bad hint sets stop being tried | Little: an error stops an invalid query, whereas a wrong result passes without a DBMS check; specialist evidence helps |
   | T3. Where does the signal come from? | The stored keys, free | One measured run time per executed query | Pretraining, prompts, or expensive human-written pairs |
   | Result in the paper | Up to about 3 times faster and up to two orders of magnitude smaller, on read-only data | Half the cloud cost in dollars of PostgreSQL's optimizer, a much shorter tail | 54.89% against 92.96% for humans |
 
@@ -999,8 +999,8 @@ From the title slide to the closing slide. The video shows these slides.
 - **Body:**
   - 7. Multiple choice. An LLM chat assistant is the main application. With no separate orchestration program, it decides on its own when to query a database and uses the rows in its answer. Which integration strategy of the survey fits best?
     - A. DB-first. B. LLM-first. C. Middle layer. D. Pipe-connected.
-  - 8. Short answer. Of the learned index, Bao and LLM text-to-SQL, which has the weakest guard against a wrong prediction, and why?
-- **Notes:** §6 questions 7 and 8, from "Multiple choice. An LLM chat assistant" to "against a wrong prediction, and why?"
+  - 8. Short answer. Of the learned index, Bao and LLM text-to-SQL, which has the weakest guard against a wrong prediction and why?
+- **Notes:** §6 questions 7 and 8, from "Multiple choice. An LLM chat assistant" to "against a wrong prediction and why?"
 - **Video min:** 0.5
 - **Presenter:** D
 - **Build note:** After this slide the presenter asks the viewer to pause; QZA1 follows.
@@ -1010,7 +1010,7 @@ From the title slide to the closing slide. The video shows these slides.
 - **Title:** Answers 1 and 2
 - **Body:**
   - 1. B. Learned indexes belong to learned database design, and join-order selection to learned database optimization.
-  - 2. $\hat p = 43/4 = 10.75$, the range is $[9.25, 12.75]$, so the search covers positions 10 and 11 (position 12 does not exist). Key 43 is at position 10. For a stored key the plain window suffices; the extra position is needed only for keys that are not stored.
+  - 2. Because $\hat p = 43/4 = 10.75$ gives range $[9.25, 12.75]$, the search covers positions 10 and 11 (position 12 does not exist). Key 43 is at position 10. For a stored key the plain window suffices; the extra position is needed only for keys that are not stored.
 - **Notes:** §6 "Quiz answers" 1 and 2, from "B. Learned indexes belong to learned database design" to "for keys that are not stored."
 - **Video min:** 0.5
 - **Presenter:** D
@@ -1020,9 +1020,9 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** Answers 3 and 4
 - **Body:**
-  - 3. B. The top model routes; each expert fits the last mile of its own region. A is false: all models run on a CPU in the paper. C and D are not jobs of a model.
-  - 4. B. Bao steers; the optimizer still chooses the join order and the operators within the hint set. Bao does not change cardinalities (C) or the SQL (D).
-- **Notes:** §6 "Quiz answers" 3 and 4, from "B. The top model routes" to "or the SQL (D)."
+  - 3. B. The top model routes each key to an expert that fits the fine detail of its own region. Option A is false because Kraska et al. run all models on a CPU. Sorting keys (C) and storing records (D) are not tasks of the index model.
+  - 4. B. Bao steers the optimizer by picking a hint set; the traditional optimizer still chooses the join order and operators. Bao leaves cardinality estimates (C) and the SQL text (D) unchanged.
+- **Notes:** §6 "Quiz answers" 3 and 4, from "B. The top model routes" to "the SQL text (D) unchanged."
 - **Video min:** 0.5
 - **Presenter:** D
 
@@ -1030,8 +1030,8 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** Answers 5 and 6
 - **Body:**
-  - 5. The sampled model predicts H1 as fastest (1.8 s), so Bao runs H1. It takes 95.0 s while H0 takes 2.0 s, a regret of 93.0 s. Exploration has a price. Bao adds the 95-second run to its experience; after the next retraining (every 100 queries in the paper), the newly sampled model has seen this run and is unlikely to predict H1 as fastest for Qa again.
-  - 6. EX $= 3/5 = 0.60$. The rewards are $\sqrt{1/1} = 1$, $\sqrt{2/0.5} = 2$ and $\sqrt{4/16} = 0.5$, so VES $= (1 + 2 + 0.5)/5 = 0.70$. VES is higher than EX here because one prediction beat the gold query.
+  - 5. The sampled model predicts H1 as fastest (1.8 s) and so Bao runs H1. It takes 95.0 s while H0 takes 2.0 s, giving a regret of 93.0 s from exploring an uncertain hint set. Bao adds the 95-second run to its experience after execution. After the next retraining (every 100 queries in the paper), the new model has seen this run and is unlikely to pick H1 as fastest for Qa again.
+  - 6. EX $= 3/5 = 0.60$. The rewards are $\sqrt{1/1} = 1$, $\sqrt{2/0.5} = 2$ and $\sqrt{4/16} = 0.5$; VES is therefore $(1 + 2 + 0.5)/5 = 0.70$. VES is higher than EX here because one prediction beat the gold query.
 - **Notes:** §6 "Quiz answers" 5 and 6, from "The sampled model predicts H1 as fastest" to "beat the gold query."
 - **Video min:** 0.8
 - **Presenter:** D
@@ -1041,9 +1041,9 @@ From the title slide to the closing slide. The video shows these slides.
 
 - **Title:** Answers 7 and 8
 - **Body:**
-  - 7. B. The LLM drives the work and the DBMS is its tool. The survey's categories overlap, and its middle-layer examples include tools that turn user intent into SQL; the stem rules out C by stating that no separate orchestration program exists.
-  - 8. LLM text-to-SQL. The learned index checks its prediction with a local search inside stored error bounds, and Bao runs only plans that the optimizer built; a generated query that runs and returns a plausible wrong result is caught by nothing in the system.
-- **Notes:** §6 "Quiz answers" 7 and 8, from "B. The LLM drives the work" to "caught by nothing in the system."
+  - 7. B. The LLM drives the work and the DBMS is its tool. The survey's categories overlap, and its middle-layer examples include tools that turn user intent into SQL. The stem rules out C because no orchestration program runs between them.
+  - 8. LLM text-to-SQL. The learned index checks its prediction with a local search inside stored error bounds, and Bao runs only plans that the optimizer built. In contrast, a predicted query that runs and returns a wrong result passes without any DBMS check.
+- **Notes:** §6 "Quiz answers" 7 and 8, from "B. The LLM drives the work" to "without any DBMS check."
 - **Video min:** 0.6
 - **Presenter:** D
 
@@ -1074,7 +1074,7 @@ Material that the video does not narrate. Each slide has the words "Read after t
 
 ### Slide 78 · R-0.3 · Bullets
 
-- **Title:** Li, Zhou and Cao (2021) also cover DB for AI, which this lecture leaves out
+- **Title:** Li, Zhou and Cao (2021) also cover the reverse direction, DB for AI
 - **Body:** The tutorial of Li, Zhou and Cao (2021) also covers the reverse direction, DB for AI, which uses database techniques to train and serve models.
 - **Notes:** None (not narrated)
 - **Video min:** 0
@@ -1095,7 +1095,7 @@ Material that the video does not narrate. Each slide has the words "Read after t
 ### Slide 80 · R-1.5 · Bullets
 
 - **Title:** The Learning Index Framework runs a simple model in about 30 nanoseconds
-- **Body:** Their Learning Index Framework (LIF) never calls TensorFlow at lookup time: it extracts the trained weights and generates C++ code for the model.
+- **Body:** Kraska et al.'s Learning Index Framework (LIF) does not call TensorFlow at lookup time; it extracts the trained weights and writes C++ code for the model.
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** A
@@ -1120,10 +1120,10 @@ Material that the video does not narrate. Each slide has the words "Read after t
 
 - **Title:** A CDF model scaled to the number of slots is a hash function that spreads keys evenly
 - **Body:**
-  - Random hash, as many slots as keys: 35.3% of Map keys conflict.
-  - Twelve keys, twelve slots: random hash gives five conflicts, the RMI none.
-  - Map 35.3% to 7.9%; Web 35.3% to 24.7%; log-normal 35.4% to 25.9%.
-  - Model cost 25 to 40 nanoseconds per key; most useful when conflicts are expensive.
+  - With as many slots as keys, a random hash puts 35.3% of Map keys into conflict.
+  - On the twelve running keys in twelve slots, a random hash causes five conflicts, whereas the RMI causes none.
+  - Learned hashing lowered conflicts from 35.3% to 7.9% on Map, 35.3% to 24.7% on Web and 35.4% to 25.9% on log-normal.
+  - The model adds 25 to 40 nanoseconds per key and helps most when resolving conflicts is slow.
 - **Figure:** `main-content-work/figures/F9_hash_conflicts.png`, figure left 60%, bullets right · Credit: "Right panel: data from Kraska et al. (2018), Figure 8. Left panel: made for this lecture."
 - **Notes:** None (not narrated)
 - **Video min:** 0
@@ -1132,10 +1132,10 @@ Material that the video does not narrate. Each slide has the words "Read after t
 
 ### Slide 84 · R-1.10 · Figure + bullets
 
-- **Title:** A learned Bloom filter is a classifier backed by a small Bloom filter, so it keeps no false negatives
+- **Title:** A learned Bloom filter backs a classifier with a small Bloom filter to prevent false negatives
 - **Body:**
   - Classifier $f(x)$ with threshold $\tau$; keys scoring below $\tau$ go to an overflow filter.
-  - A lookup asks the classifier, then the overflow filter: every stored key is caught.
+  - A lookup checks the classifier and then the overflow filter; the filter therefore finds every stored key.
   - $\text{FPR}_O = \text{FPR}_\tau + (1 - \text{FPR}_\tau)\,\text{FPR}_B$; both at half of 1%: 0.998%.
   - 1.7 million phishing URLs: 2.04 MB for a Bloom filter, 1.31 MB learned, 36% less.
 - **Figure:** `main-content-work/figures/F10_learned_bloom.png`, figure full width, bullets below · Credit: "Adapted from Kraska et al. (2018), Figure 9."
@@ -1148,10 +1148,10 @@ Material that the video does not narrate. Each slide has the words "Read after t
 
 - **Title:** Earlier learned optimizers failed in three ways: sample efficiency, brittleness and tail catastrophe
 - **Body:**
-  - Problems that Marcus et al., who wrote some of these optimizers, name:
+  - Marcus et al., who built earlier learned optimizers, identify sample efficiency, brittleness and tail catastrophe:
   - 1. Sample efficiency. A learned cardinality estimator needs true cardinalities as labels, and computing them is the expensive work the estimator was meant to avoid. Reinforcement-learning optimizers needed thousands of queries, on the order of days, before they beat the traditional optimizer.
   - 2. Brittleness. When the data, the schema or the workload changed, the models went stale or had to be retrained from scratch.
-  - 3. Tail catastrophe. On average the learned optimizers did well, but on a few queries they chose plans about 100 times slower. For a dashboard that waits for its slowest query, the average does not matter.
+  - 3. Tail catastrophe. On average the learned optimizers did well, but on a few queries they chose plans about 100 times slower. For a dashboard that displays only after its slowest query finishes, tail latency controls the user wait time.
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** B
@@ -1160,15 +1160,15 @@ Material that the video does not narrate. Each slide has the words "Read after t
 ### Slide 86 · R-2.3 · Bullets
 
 - **Title:** Bao's paper does not list its 48 hint sets
-- **Body:** The paper does not list the 48 sets or say which of the 49 combinations with at least one operator of each kind it leaves out; for the details it points to an online appendix.
+- **Body:** Marcus et al. (2021) do not list the 48 sets or state which of the 49 combinations with at least one operator of each kind they leave out. They refer readers to an online appendix for details.
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** B
 
 ### Slide 87 · R-2.4 · Equation + bullets
 
-- **Title:** Bao's paper squares the regret, so one large loss counts more than several small ones of the same total
-- **Body:** Marcus et al. square the difference in their Equation 1, $R_q = \big(P(\text{chosen plan}) - \min_i P(\text{plan of hint set } i)\big)^2$, where $P$ is the run time of a plan; squaring makes one large loss count more than several small ones with the same total. For Qb with H0 that is $20^2 = 400$ squared seconds. Part 2 uses the plain difference in seconds.
+- **Title:** Marcus et al. square the regret; one large loss therefore counts more than several small ones of the same total
+- **Body:** Marcus et al. square the difference in their Equation 1, $R_q = \big(P(\text{chosen plan}) - \min_i P(\text{plan of hint set } i)\big)^2$, where $P$ is the run time of a plan. Squaring makes one large loss count more than several small ones with the same total. For Qb with H0 that is $20^2 = 400$ squared seconds. Part 2 uses the plain difference in seconds.
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** B
@@ -1177,7 +1177,7 @@ Material that the video does not narrate. Each slide has the words "Read after t
 ### Slide 88 · R-2.5b · Bullets
 
 - **Title:** In the simulation, Thompson sampling draws from a normal distribution that narrows with each try
-- **Body:** The simulated Thompson sampling draws, for each hint set, a plausible average log run time from a normal distribution centred on the observed average, with a spread that shrinks as the hint set is tried more often, and takes the hint set with the best draw.
+- **Body:** For each hint set, the simulated Thompson sampling draws an average log run time from a normal distribution centred on the observed mean. The distribution spread shrinks as the hint set runs more often, and the policy picks the hint set with the best draw.
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** B
@@ -1185,7 +1185,7 @@ Material that the video does not narrate. Each slide has the words "Read after t
 ### Slide 89 · R-2.6 · Bullets
 
 - **Title:** A cache fraction in each scan node lets Bao prefer a plan whose input is already in memory
-- **Body:** Bao can also add to each scan node the fraction of the scanned table that is already in the buffer cache. The cache fraction lets Bao prefer a plan whose input is already in memory, which a traditional cost model captures, if at all, only with much engineering and hand-tuning.
+- **Body:** Bao can also add to each scan node the fraction of the scanned table that is already in the buffer cache. The cache fraction lets Bao prefer a plan whose input is already in memory. Traditional cost models capture this effect only with heavy engineering and hand-tuning.
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** B
@@ -1193,15 +1193,15 @@ Material that the video does not narrate. Each slide has the words "Read after t
 ### Slide 90 · R-2.7 · Bullets
 
 - **Title:** Models that ignore the tree structure did not match PostgreSQL
-- **Body:** To test whether a neural network is needed, the authors trained a random forest and a linear regression on summary statistics of the node vectors. Neither matched PostgreSQL's performance, which suggests that the tree structure matters.
+- **Body:** To test whether Bao needs a neural network, Marcus et al. (2021) trained a random forest and a linear regression on summary statistics of the node vectors. Neither matched PostgreSQL's performance, which suggests that keeping the tree structure matters.
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** B
 
 ### Slide 91 · R-2.8 · Bullets
 
-- **Title:** Bao makes planning slower
-- **Body:** Planning also becomes slower: the maximum planning time was 210 ms for Bao against 140 ms for PostgreSQL.
+- **Title:** Bao increases query planning time
+- **Body:** Planning becomes slower under Bao: maximum planning time reached 210 ms compared with 140 ms for PostgreSQL.
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** B
@@ -1212,8 +1212,8 @@ Material that the video does not narrate. Each slide has the words "Read after t
 - **Body:**
   - Against a commercial database system the gain was about 20%.
   - Neo, an earlier learned optimizer that builds plans itself, needed 24 hours to match PostgreSQL and overtook Bao after 65 hours on a stable workload.
-  - One hint set is not enough: the best single hint set (disable loop joins) was worse than PostgreSQL's default. A hint set that forces cross joins, 100 times slower than optimal, was tried once and never again.
-  - Bao's decision is also not a clean bandit round, because a chosen plan changes what is in the cache for the next query.
+  - No single fixed hint set beat PostgreSQL's default (even the best one, disabling loop joins, ran slower). Bao tried a cross-join hint set (100 times slower than optimal) once and did not pick it again.
+  - Bao's rounds are not strictly independent bandit rounds because each executed plan changes which pages remain in the buffer cache for the next query.
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** B
@@ -1245,12 +1245,12 @@ Material that the video does not narrate. Each slide has the words "Read after t
 
 ### Slide 95 · R-3.5 · Bullets
 
-- **Title:** The best result in the paper was 55.90%; the same models scored far lower on BIRD than on Spider
+- **Title:** GPT-4 with DIN-SQL reached 55.90% on BIRD; the same models scored far lower on BIRD than on Spider
 - **Body:**
-  - Best result in the paper: GPT-4 with DIN-SQL, 55.90%
-  - DIN-SQL: reasoning prompt with value sampling, worked examples and self-correction
-  - Development set, Spider against BIRD: ChatGPT 72.1% and 37.2%
-  - DIN-SQL: 82.8% on Spider and 50.7% on BIRD
+  - Best result in Li et al. (2023): GPT-4 with DIN-SQL reached 55.90% execution accuracy
+  - DIN-SQL uses a reasoning prompt with value sampling, worked examples and self-correction
+  - On the development set, ChatGPT scored 72.1% on Spider against 37.2% on BIRD
+  - DIN-SQL scored 82.8% on Spider against 50.7% on BIRD
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** C
@@ -1260,9 +1260,9 @@ Material that the video does not narrate. Each slide has the words "Read after t
 
 - **Title:** Rewriting ten correct ChatGPT queries saved 77.75% of run time; an index saved 87.3% in a second example
 - **Body:**
-  - Two steps: first a correct query, then an equivalent, faster rewrite
+  - First write a correct query and then rewrite it into an equivalent faster query
   - Specialists' rewrites of ten correct ChatGPT queries saved 77.75% on average
-  - "Chat with the database": the model proposes an index; in their example it saved 87.3%
+  - In Li et al.'s "chat with the database" example, the model proposes an index that saved 87.3% of run time
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** C
@@ -1395,8 +1395,8 @@ Material that the video does not narrate. Each slide has the words "Read after t
 - **Title:** References
 - **Body:** The seven entries of the References list of main-content.md, in this order:
   - Kraska, T., Beutel, A., Chi, E. H., Dean, J., and Polyzotis, N. (2018). The Case for Learned Index Structures. *Proceedings of the 2018 International Conference on Management of Data (SIGMOD)*.
-  - Li, G., Zhou, X., and Cao, L. (2021). AI Meets Database: AI4DB and DB4AI. *Proceedings of the 2021 International Conference on Management of Data (SIGMOD)*, tutorial. In the text: Li, Zhou and Cao (2021); in figure credits: Li et al. (2021).
-  - Marcus, R., Negi, P., Mao, H., Tatbul, N., Alizadeh, M., and Kraska, T. (2021). Bao: Making Learned Query Optimization Practical. *Proceedings of the 2021 International Conference on Management of Data (SIGMOD)*. The course file is the preprint "Bao: Learning to Steer Query Optimizers" (2020).
+  - Li, G., Zhou, X., and Cao, L. (2021). AI Meets Database: AI4DB and DB4AI. *Proceedings of the 2021 International Conference on Management of Data (SIGMOD)*, tutorial.
+  - Marcus, R., Negi, P., Mao, H., Tatbul, N., Alizadeh, M., and Kraska, T. (2021). Bao: Making Learned Query Optimization Practical. *Proceedings of the 2021 International Conference on Management of Data (SIGMOD)*. Preprint: "Bao: Learning to Steer Query Optimizers" (2020).
   - Li, J., Hui, B., Qu, G., et al. (2023). Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs. *Advances in Neural Information Processing Systems (NeurIPS) 36*.
   - Yan, Z., Yuan, G., Guo, Q., and Lu, J. (2025). DBMS-LLM Integration Strategies in Industrial and Business Applications: Current Status and Future Challenges. *VLDB 2025 Workshop GUIDE-AI*.
   - Zhou, X., He, J., Zhou, W., Chen, H., Tang, Z., Zhao, H., Tong, X., Li, G., et al. (2025). A Survey of LLM × DATA. arXiv preprint.
@@ -1414,8 +1414,8 @@ The same text opens the Canvas discussion board of each part.
 
 - **Title:** Discussion board questions on learned indexes
 - **Body:**
-  - **Is the learned index used in real systems?** The paper evaluates a research prototype; it reports no production deployment. Its experiments use read-only in-memory data, and support for inserts is left open.
-  - **Why not use interpolation search, which also guesses a position from the key?** Interpolation search is a learned index with the simplest model, a line through the first and last key of the current range. The paper compares against a fixed-size B-tree with interpolation search and reports 280 ns against 105 ns for its multivariate learned index on log-normal data (its Figure 5).
+  - **Is the learned index used in real systems?** Kraska et al. (2018) evaluate a research prototype and report no production deployment. Their experiments use read-only in-memory data, and support for inserts is left open.
+  - **Why not use interpolation search, which also guesses a position from the key?** Interpolation search is a learned index with the simplest model, a line through the first and last key of the current range. Kraska et al. compare against a fixed-size B-tree with interpolation search and report 280 ns against 105 ns for their multivariate learned index on log-normal data (Figure 5).
   - **What happens when the data changes?** The model and its error bounds are valid only for the keys they were computed on. New keys need retraining or a separate structure; a B-tree rebalances locally instead.
   - **Does a learned index need a GPU?** No. All results of the paper run on a CPU; the GPU argument concerns future hardware.
 - **Notes:** None (not narrated)
@@ -1429,9 +1429,9 @@ The same text opens the Canvas discussion board of each part.
 - **Body:**
   - **Does Bao change the SQL?** No. It changes only which operators the optimizer is discouraged from using, through flags such as `enable_nestloop`. The result of the query is the same.
   - **Can I use Bao on any database?** The prototype runs on PostgreSQL and was also tested on a commercial system. It needs an optimizer that accepts hints and enough queries on the same database to learn from.
-  - **What about a query Bao has never seen?** The model sees only plan structure and estimates, not query text, so it generalizes to new queries built from known operators. On the 113 JOB queries held out from training, Bao had regressions on only three, all under 3 seconds, and improved ten by more than 20 seconds.
-  - **Why not use the most accurate model instead of sampling?** The most likely model never tries hint sets it believes are slow, so it cannot discover that it was wrong.
-  - **Greedy did better on the two invented queries Qa and Qb. Why not use greedy?** Greedy wins when the best hint set is far ahead, because one try is enough to see it (153 against 174 seconds of regret). It fails when hint sets are close and run times are noisy: in the simulation of Part 2 it stayed with a worse hint set in 24.5% of the simulations, against 0.3% for Thompson sampling.
+  - **What about a query Bao has never seen?** Because the model reads only plan structure and estimates without query text, it generalizes to new queries built from known operators. On the 113 held-out JOB queries, Bao regressed on only three (all under 3 seconds) and improved ten by more than 20 seconds.
+  - **Why not use the most accurate model instead of sampling?** Because the most likely model never tries hint sets it predicts are slow, it cannot correct a wrong estimate.
+  - **Greedy did better on the two invented queries Qa and Qb. Why not use greedy?** Greedy wins when the best hint set is far ahead because one try is enough to see it (153 against 174 seconds of regret). It fails when hint sets are close and run times are noisy: in the simulation of Part 2 it stayed with a worse hint set in 24.5% of the simulations, against 0.3% for Thompson sampling.
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** B
@@ -1441,7 +1441,7 @@ The same text opens the Canvas discussion board of each part.
 
 - **Title:** Discussion board questions on text-to-SQL: EX and evidence
 - **Body:** Content of main-content.md §3, "Questions for the discussion board", first two questions:
-  - **If EX compares result sets, can a wrong query score as correct?** Yes, when the data does not separate it from the right one. On the example database of Part 3, `performance = 'Good' OR performance = 'Excellent'` returns the same rows as the gold query for question 3, because no employee is rated Good. The paper notes a related false positive: comparing sets ignores `ORDER BY`.
+  - **If EX compares result sets, can a wrong query score as correct?** Yes, when the data does not separate it from the right one. On the example database of Part 3, `performance = 'Good' OR performance = 'Excellent'` returns the same rows as the gold query for question 3 because no employee is rated Good. Li et al. (2023) note a related false positive: comparing sets ignores `ORDER BY`.
   - **Why do the LLMs need evidence written by people?** Without it the model must guess what a coded value means, such as which account type is eligible for a loan. In a real deployment someone has to write that knowledge down, and it is part of the cost.
 - **Notes:** None (not narrated)
 - **Video min:** 0
@@ -1452,7 +1452,7 @@ The same text opens the Canvas discussion board of each part.
 
 - **Title:** Discussion board questions on text-to-SQL: accuracy and SQLite
 - **Body:** Content of main-content.md §3, "Questions for the discussion board", last two questions:
-  - **Is 55% good enough to use?** For a person who cannot check SQL, a wrong answer that looks plausible is risky. The paper's answer to its own title question is "not yet".
+  - **Is 55% good enough to use?** For a person who cannot check SQL, a wrong answer that looks plausible is risky. Li et al.'s answer to their title question is "not yet".
   - **Why SQLite?** BIRD provides its databases as SQLite files, which are easy to distribute. The authors note two drawbacks: it is hard to fetch query execution plans from SQLite for precise efficiency measurement, and its SQL dialect differs from other systems. PostgreSQL and MySQL versions of BIRD are their future work.
 - **Notes:** None (not narrated)
 - **Video min:** 0
@@ -1468,9 +1468,9 @@ Background that the lecture does not present.
 - **Body:** Content of main-content.md, Foundations appendix, A1:
   - Binary search halves the range at each comparison: about $\log_2 N$ comparisons, 4 for the 12 keys of Part 1
   - Lower bound of a key $x$: the position of the first key at least $x$; a range query starts there
-  - Exponential search checks distances 1, 2, 4, 8 and so on, then binary search; a guess off by $d$ needs about $2\log_2 d$ comparisons
-  - For a monotonic model: $\hat p + e_{\min} \le L \le \hat p + e_{\max} + 1$, because the last stored key below $x$ is at position $L - 1 \le \hat p + e_{\max}$
-  - Keys outside the bounds: widen the window, or exponential search from the prediction; model-biased search starts its binary search at $\hat p$
+  - Exponential search checks distances 1, 2, 4, 8 and so on before running binary search; a guess off by $d$ needs about $2\log_2 d$ comparisons
+  - For a monotonic model: $\hat p + e_{\min} \le L \le \hat p + e_{\max} + 1$ because the last stored key below $x$ is at position $L - 1 \le \hat p + e_{\max}$
+  - For keys outside the bounds, widen the window or run exponential search from the prediction; model-biased search starts at $\hat p$
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** —
@@ -1479,11 +1479,11 @@ Background that the lecture does not present.
 
 - **Title:** A2. B+ trees: fan-out and lookup cost
 - **Body:** Content of main-content.md, Foundations appendix, A2:
-  - Keys sit in leaf pages, linked in order; inner pages hold separator keys and pointers
-  - Fan-out $f$: an inner page has $f$ children, so a tree over $N$ keys has about $\log_f N$ levels
+  - Leaf pages store keys in sorted order and link to each other; inner pages store separator keys and pointers
+  - With fan-out $f$, each inner page has $f$ children and a tree over $N$ keys has about $\log_f N$ levels
   - With $f = 100$ and $N = 10^8$ that is 4 levels; a lookup reads one page per level
   - The top levels stay in memory because every lookup uses them
-  - Inserts and deletes split or merge pages locally, so the tree stays balanced with bounded cost per update
+  - Inserts and deletes split or merge pages locally; the tree therefore stays balanced with bounded cost per update
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** —
@@ -1495,8 +1495,8 @@ Background that the lecture does not present.
   - A hash function $h(\text{key})$ chooses the slot of each key; two keys with the same slot collide
   - With $n$ keys and $m$ slots and a random hash, a given slot stays empty with chance $(1 - 1/m)^n$
   - With $n = m$ this tends to $1/e \approx 0.368$: about 36.8% of the slots stay empty
-  - The same share of keys, about 36.8%, land in a slot that another key already holds
-  - Resolution: a linked list per slot (separate chaining), probing other slots, or a second hash function (cuckoo hashing)
+  - The same share of keys (about 36.8%) hash to a slot that another key already uses
+  - Hash tables resolve collisions with a linked list per slot (separate chaining), probing other slots or a second hash function (cuckoo hashing)
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** —
@@ -1520,7 +1520,7 @@ Background that the lecture does not present.
 - **Body:** Content of main-content.md, Foundations appendix, A5:
   - CDF of a random variable $X$: $F(x) = P(X \le x)$; the empirical CDF of $N$ keys rises in steps of $1/N$ at each key
   - Least squares fits $\hat y = a x + b$ by minimizing $\sum_i (y_i - a x_i - b)^2$
-  - $a = \sum_i (x_i - \bar x)(y_i - \bar y) / \sum_i (x_i - \bar x)^2$ and $b = \bar y - a \bar x$, with $\bar x$ and $\bar y$ the means
+  - $a = \sum_i (x_i - \bar x)(y_i - \bar y) / \sum_i (x_i - \bar x)^2$ and $b = \bar y - a \bar x$, where $\bar x$ and $\bar y$ are the means
   - For the twelve running keys: $\hat p = 0.208 \cdot \text{key} + 0.735$
 - **Notes:** None (not narrated)
 - **Video min:** 0
@@ -1534,7 +1534,7 @@ Background that the lecture does not present.
   - $x$ is multiplied by $W_1$, shifted by $b_1$ and passed through $\text{ReLU}(z) = \max(0, z)$; the output is a weighted sum of the hidden values
   - Training adjusts all weights by gradient descent to reduce a loss such as squared error
   - With zero hidden layers the network is a linear regression
-  - Every prediction multiplies every weight, so a large network is slow for one lookup
+  - Because every prediction multiplies every weight, a large network is slow for one lookup
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** —
@@ -1547,7 +1547,7 @@ Background that the lecture does not present.
   - Nested-loop join: compares each row of one input with the other; cheap if one side is tiny, very slow if both are large
   - Hash join: builds a hash table on one input and probes it with the other; merge join: walks two inputs sorted on the join key
   - Cardinality: the estimated number of rows at an operator; the optimizer turns it into a cost and picks the lowest estimated cost
-  - An error in a cardinality estimate can make a bad plan look cheapest; it grows through several joins
+  - An error in a cardinality estimate can make a slow plan look cheapest; that error compounds across successive joins
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** —
@@ -1559,7 +1559,7 @@ Background that the lecture does not present.
   - Multi-armed bandit: each pull of an arm returns a random reward from an unknown distribution of that arm
   - Goal: the largest total reward, which is the smallest regret, the reward lost against always pulling the best arm
   - Exploitation pulls the arm with the best estimate; exploration pulls another arm to improve the estimates
-  - A contextual bandit shows some information before each pull, so the best arm can depend on it
+  - Because a contextual bandit shows context before each pull, the best arm can depend on that context
   - Thompson sampling draws one value per arm from a distribution over its mean and pulls the arm with the best draw
 - **Notes:** None (not narrated)
 - **Video min:** 0
@@ -1571,7 +1571,7 @@ Background that the lecture does not present.
 - **Body:** Content of main-content.md, Foundations appendix, A9:
   - Image convolution: a small filter, say 3 by 3 weights, slides over the image
   - At each position it multiplies the filter with the pixels under it and sums, giving one output value
-  - The same weights are used at every position, so the filter detects one pattern anywhere; stacked layers detect larger patterns
+  - Each position reuses the same weights to detect one pattern anywhere; stacked layers detect larger patterns
   - Tree convolution: the filter covers a node and its two children
   - One weight matrix per role: parent, left child, right child
 - **Notes:** None (not narrated)
@@ -1582,8 +1582,8 @@ Background that the lecture does not present.
 
 - **Title:** A10. LLM basics
 - **Body:** Content of main-content.md, Foundations appendix, A10:
-  - A large language model predicts the next token (a word piece) from the text before it, and generates text by repeating that prediction
-  - A prompt is the input text; in-context learning puts instructions and examples into the prompt, with no change to the weights; zero-shot means no examples
+  - A large language model predicts the next token (a word piece) from the text before it and builds text by repeating that prediction
+  - A prompt is the input text; in-context learning puts instructions and examples into the prompt without changing the weights; zero-shot uses no examples
   - Fine-tuning continues training the weights on task data, such as question-SQL pairs
   - Chain of thought asks for intermediate reasoning steps before the answer
   - A temperature of 0 picks the most likely token at each step: near-deterministic for a given prompt; a hosted model does not guarantee identical outputs
@@ -1597,8 +1597,8 @@ Background that the lecture does not present.
 - **Body:** Content of main-content.md, Foundations appendix, A11:
   - `JOIN ... ON` combines rows of two tables whose join columns match
   - `COUNT(*)` and `AVG(x)` aggregate over the selected rows; `GROUP BY` aggregates per group
-  - `SUBSTR(s, 4)` returns the text from the fourth character on; `REPLACE(s, ',', '')` removes commas; `CAST(s AS REAL)` converts text to a number. SQLite converts text that does not start with a number to 0, so `AVG` over `'US$57,500.00'` returns 0
-  - A subquery `x IN (SELECT ...)` and `EXISTS (SELECT 1 ... WHERE ...)` can express the same condition; their run times can differ a lot, as BIRD's coach example shows (22.4 s against 4.0 s)
+  - `SUBSTR(s, 4)` returns the text from the fourth character on; `REPLACE(s, ',', '')` removes commas; `CAST(s AS REAL)` converts text to a number. Because SQLite converts text that does not start with a number to 0, `AVG` over `'US$57,500.00'` returns 0
+  - A subquery `x IN (SELECT ...)` and `EXISTS (SELECT 1 ... WHERE ...)` express the same condition. Their run times can differ widely, as BIRD's coach example shows (22.4 s against 4.0 s)
 - **Notes:** None (not narrated)
 - **Video min:** 0
 - **Presenter:** —
