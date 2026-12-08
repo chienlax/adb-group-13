@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# Large lab datasets and local PostgreSQL / test environments (download locally; see lab-work-work/downloads/README.md)
+lab-work-work/downloads/*
+!lab-work-work/downloads/README.md
+
+# Machine-specific PostgreSQL timing runs (the frozen reference is data/recorded_plans.csv)
+lab-work-work/prototype/data/measured_plans.csv
+lab-work-work/prototype/data/measured_plans/
+lab-work-work/prototype/track_b-measured-output.txt
+
+# Deck build intermediate and render outputs
+deck-build/out/
+deck-build/render/
+deck-build/scratch/
