@@ -1,0 +1,143 @@
+{
+ "Plan": {
+  "Node Type": "Aggregate",
+  "Strategy": "Plain",
+  "Partial Mode": "Simple",
+  "Parallel Aware": false,
+  "Async Capable": false,
+  "Startup Cost": 64209.72,
+  "Total Cost": 64209.73,
+  "Plan Rows": 1,
+  "Plan Width": 40,
+  "Actual Rows": 1,
+  "Actual Loops": 1,
+  "Plans": [
+   {
+    "Node Type": "Merge Join",
+    "Parent Relationship": "Outer",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Join Type": "Inner",
+    "Startup Cost": 63435.99,
+    "Total Cost": 64209.43,
+    "Plan Rows": 29,
+    "Plan Width": 10,
+    "Actual Rows": 50427,
+    "Actual Loops": 1,
+    "Inner Unique": false,
+    "Merge Cond": "(p.product_id = i.product_id)",
+    "Plans": [
+     {
+      "Node Type": "Index Only Scan",
+      "Parent Relationship": "Outer",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "products_pkey",
+      "Relation Name": "products",
+      "Alias": "p",
+      "Startup Cost": 0.29,
+      "Total Cost": 723.29,
+      "Plan Rows": 20000,
+      "Plan Width": 4,
+      "Actual Rows": 20000,
+      "Actual Loops": 1,
+      "Heap Fetches": 20000
+     },
+     {
+      "Node Type": "Sort",
+      "Parent Relationship": "Inner",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 63435.7,
+      "Total Cost": 63435.78,
+      "Plan Rows": 29,
+      "Plan Width": 14,
+      "Actual Rows": 50427,
+      "Actual Loops": 1,
+      "Sort Key": [
+       "i.product_id"
+      ],
+      "Sort Method": "quicksort",
+      "Sort Space Used": 3506,
+      "Sort Space Type": "Memory",
+      "Plans": [
+       {
+        "Node Type": "Merge Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Inner",
+        "Startup Cost": 10494.55,
+        "Total Cost": 63435.0,
+        "Plan Rows": 29,
+        "Plan Width": 14,
+        "Actual Rows": 50427,
+        "Actual Loops": 1,
+        "Inner Unique": true,
+        "Merge Cond": "(i.order_id = o.order_id)",
+        "Plans": [
+         {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "order_items_order_id",
+          "Relation Name": "order_items",
+          "Alias": "i",
+          "Startup Cost": 0.43,
+          "Total Cost": 50250.82,
+          "Plan Rows": 1075893,
+          "Plan Width": 18,
+          "Actual Rows": 1075855,
+          "Actual Loops": 1
+         },
+         {
+          "Node Type": "Sort",
+          "Parent Relationship": "Inner",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 10494.12,
+          "Total Cost": 10494.14,
+          "Plan Rows": 8,
+          "Plan Width": 4,
+          "Actual Rows": 36051,
+          "Actual Loops": 1,
+          "Sort Key": [
+           "o.order_id"
+          ],
+          "Sort Method": "quicksort",
+          "Sort Space Used": 1537,
+          "Sort Space Type": "Memory",
+          "Plans": [
+           {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "orders",
+            "Alias": "o",
+            "Startup Cost": 0.0,
+            "Total Cost": 10494.0,
+            "Plan Rows": 8,
+            "Plan Width": 4,
+            "Actual Rows": 36051,
+            "Actual Loops": 1,
+            "Filter": "((warehouse = 'wh4'::text) AND (country = 'country4'::text) AND (carrier = 'carrier4'::text) AND (zone = 'zone4'::text) AND (depot = 'depot4'::text))",
+            "Rows Removed by Filter": 263949
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "Planning Time": 0.601,
+ "Triggers": [],
+ "Execution Time": 419.091
+}

@@ -1,0 +1,122 @@
+{
+ "Plan": {
+  "Node Type": "Aggregate",
+  "Strategy": "Plain",
+  "Partial Mode": "Simple",
+  "Parallel Aware": false,
+  "Async Capable": false,
+  "Startup Cost": 1592.4,
+  "Total Cost": 1592.41,
+  "Plan Rows": 1,
+  "Plan Width": 40,
+  "Actual Rows": 1,
+  "Actual Loops": 1,
+  "Plans": [
+   {
+    "Node Type": "Nested Loop",
+    "Parent Relationship": "Outer",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Join Type": "Inner",
+    "Startup Cost": 5.27,
+    "Total Cost": 1592.21,
+    "Plan Rows": 19,
+    "Plan Width": 10,
+    "Actual Rows": 246,
+    "Actual Loops": 1,
+    "Inner Unique": true,
+    "Plans": [
+     {
+      "Node Type": "Nested Loop",
+      "Parent Relationship": "Outer",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Join Type": "Inner",
+      "Startup Cost": 4.85,
+      "Total Cost": 1468.61,
+      "Plan Rows": 269,
+      "Plan Width": 14,
+      "Actual Rows": 3899,
+      "Actual Loops": 1,
+      "Inner Unique": false,
+      "Plans": [
+       {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "products",
+        "Alias": "p",
+        "Startup Cost": 0.0,
+        "Total Cost": 448.0,
+        "Plan Rows": 5,
+        "Plan Width": 4,
+        "Actual Rows": 123,
+        "Actual Loops": 1,
+        "Filter": "((category = 'cat8'::text) AND (subcategory = 'cat8-sub5'::text))",
+        "Rows Removed by Filter": 19877
+       },
+       {
+        "Node Type": "Bitmap Heap Scan",
+        "Parent Relationship": "Inner",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "order_items",
+        "Alias": "i",
+        "Startup Cost": 4.85,
+        "Total Cost": 203.58,
+        "Plan Rows": 54,
+        "Plan Width": 18,
+        "Actual Rows": 32,
+        "Actual Loops": 123,
+        "Recheck Cond": "(p.product_id = product_id)",
+        "Rows Removed by Index Recheck": 0,
+        "Exact Heap Blocks": 3852,
+        "Lossy Heap Blocks": 0,
+        "Plans": [
+         {
+          "Node Type": "Bitmap Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Index Name": "order_items_product_id",
+          "Startup Cost": 0.0,
+          "Total Cost": 4.83,
+          "Plan Rows": 54,
+          "Plan Width": 0,
+          "Actual Rows": 32,
+          "Actual Loops": 123,
+          "Index Cond": "(product_id = p.product_id)"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "Node Type": "Index Scan",
+      "Parent Relationship": "Inner",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "orders_pkey",
+      "Relation Name": "orders",
+      "Alias": "o",
+      "Startup Cost": 0.42,
+      "Total Cost": 0.46,
+      "Plan Rows": 1,
+      "Plan Width": 4,
+      "Actual Rows": 0,
+      "Actual Loops": 3899,
+      "Index Cond": "(order_id = i.order_id)",
+      "Rows Removed by Index Recheck": 0,
+      "Filter": "(status = 'returned'::text)",
+      "Rows Removed by Filter": 1
+     }
+    ]
+   }
+  ]
+ },
+ "Planning Time": 1.216,
+ "Triggers": [],
+ "Execution Time": 16.537
+}

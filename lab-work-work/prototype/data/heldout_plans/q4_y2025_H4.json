@@ -1,0 +1,91 @@
+{
+ "Plan": {
+  "Node Type": "Aggregate",
+  "Strategy": "Plain",
+  "Partial Mode": "Simple",
+  "Parallel Aware": false,
+  "Async Capable": false,
+  "Startup Cost": 14933.59,
+  "Total Cost": 14933.6,
+  "Plan Rows": 1,
+  "Plan Width": 40,
+  "Actual Rows": 1,
+  "Actual Loops": 1,
+  "Plans": [
+   {
+    "Node Type": "Merge Join",
+    "Parent Relationship": "Outer",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Join Type": "Inner",
+    "Startup Cost": 12026.97,
+    "Total Cost": 14692.97,
+    "Plan Rows": 48124,
+    "Plan Width": 6,
+    "Actual Rows": 48284,
+    "Actual Loops": 1,
+    "Inner Unique": false,
+    "Merge Cond": "(c.customer_id = o.customer_id)",
+    "Plans": [
+     {
+      "Node Type": "Index Scan",
+      "Parent Relationship": "Outer",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "customers_pkey",
+      "Relation Name": "customers",
+      "Alias": "c",
+      "Startup Cost": 0.29,
+      "Total Cost": 1818.29,
+      "Plan Rows": 49516,
+      "Plan Width": 4,
+      "Actual Rows": 49515,
+      "Actual Loops": 1,
+      "Filter": "(segment <> 'vip'::text)",
+      "Rows Removed by Filter": 484
+     },
+     {
+      "Node Type": "Sort",
+      "Parent Relationship": "Inner",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 12026.68,
+      "Total Cost": 12148.16,
+      "Plan Rows": 48594,
+      "Plan Width": 10,
+      "Actual Rows": 48636,
+      "Actual Loops": 1,
+      "Sort Key": [
+       "o.customer_id"
+      ],
+      "Sort Method": "quicksort",
+      "Sort Space Used": 3436,
+      "Sort Space Type": "Memory",
+      "Plans": [
+       {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Startup Cost": 0.0,
+        "Total Cost": 8244.0,
+        "Plan Rows": 48594,
+        "Plan Width": 10,
+        "Actual Rows": 48636,
+        "Actual Loops": 1,
+        "Filter": "((order_year >= 2025) AND (status <> 'cancelled'::text))",
+        "Rows Removed by Filter": 251364
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "Planning Time": 0.362,
+ "Triggers": [],
+ "Execution Time": 35.967
+}

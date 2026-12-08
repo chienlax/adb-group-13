@@ -1,0 +1,62 @@
+A1 min error, max error: (-1.5, 2.0)
+A1 key 34: prediction: 8.5
+A1 key 34: window positions: (7, 11)
+A1 key 34: lower-bound position, key there: (7, 34)
+A1 key 34: comparisons window vs full: (3, 4)
+A1 key 20: prediction: 5.0
+A1 key 20: window positions: (4, 8)
+A1 key 20: lower-bound position, key there: (6, 30)
+A1 key 20: comparisons window vs full: (2, 3)
+A1 hidden key 13: prediction: 3.25
+A1 hidden key 13: window positions: (2, 6)
+A1 hidden key 13: lower-bound position, key there: (6, 30)
+A1 hidden key 13: comparisons window vs full: (2, 3)
+A1 hidden key 47: prediction: 11.75
+A1 hidden key 47: window positions: (11, 12)
+A1 hidden key 47: lower-bound position, key there: (12, 'none (position n)')
+A1 hidden key 47: comparisons window vs full: (1, 3)
+A1 hidden key 2: prediction: 0.5
+A1 hidden key 2: window positions: (0, 3)
+A1 hidden key 2: lower-bound position, key there: (0, 3)
+A1 hidden key 2: comparisons window vs full: (2, 4)
+A1 hidden key 50: prediction: 12.5
+A1 hidden key 50: window positions: (11, 12)
+A1 hidden key 50: lower-bound position, key there: (12, 'none (position n)')
+A1 hidden key 50: comparisons window vs full: (1, 3)
+A1 keys 0 to 50 whose lower bound lies past floor(p_hat + e_max): [13, 14, 15, 47, 48, 49, 50]
+A2 least-squares a, b: (0.2079, 0.7351)
+A2 min error, max error: (-1.3589, 1.7698)
+A2 error range width (hand line 3.5): 3.1287
+A2 key 34: window positions: (7, 10)
+A3 uniform: min error, max error: (-168.5, 169.2)
+A3 uniform: mean window width (positions): 338.4
+A3 uniform: mean comparisons window vs full binary search: (8.49, 16.69)
+A3 lognormal: min error, max error: (-1166828.8, 42699.2)
+A3 lognormal: mean window width (positions): 92462.7
+A3 lognormal: mean comparisons window vs full binary search: (16.58, 16.69)
+A3 clustered: min error, max error: (-11830.7, 9931.8)
+A3 clustered: mean window width (positions): 20801.6
+A3 clustered: mean comparisons window vs full binary search: (14.41, 16.69)
+A4 M=1: mean window width, max window width: (92462.7, 100001)
+A4 M=1: mean comparisons: 16.58
+A4 M=1: model size bytes: 48
+A4 M=1: empty experts, keys in largest expert: (0, 100000)
+A4 M=10: mean window width, max window width: (31631.0, 38270)
+A4 M=10: mean comparisons: 14.8
+A4 M=10: model size bytes: 336
+A4 M=10: empty experts, keys in largest expert: (4, 81882)
+A4 M=100: mean window width, max window width: (29912.1, 38270)
+A4 M=100: mean comparisons: 13.97
+A4 M=100: model size bytes: 3216
+A4 M=100: empty experts, keys in largest expert: (49, 81882)
+A4 M=1000: mean window width, max window width: (858.5, 1767)
+A4 M=1000: mean comparisons: 8.6
+A4 M=1000: model size bytes: 32016
+A4 M=1000: empty experts, keys in largest expert: (619, 28031)
+A4 M=10000: mean window width, max window width: (33.5, 105)
+A4 M=10000: mean comparisons: 4.79
+A4 M=10000: model size bytes: 320016
+A4 M=10000: empty experts, keys in largest expert: (8139, 3578)
+A4 B-tree baseline, 128 keys per page: pages per level from the leaves: [782, 7, 1]
+A4 B-tree baseline: inner entries, inner bytes at 16 bytes per entry: (789, 12624)
+A4 B-tree baseline: mean comparisons over all stored keys: 16.97

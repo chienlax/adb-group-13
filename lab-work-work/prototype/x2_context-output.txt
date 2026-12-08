@@ -1,0 +1,3 @@
+X2 model trained on the 20 recorded plans: fastest hint set on 12 of 20 held-out queries; regret of one run of each held-out query 0.088 s
+X2 per-query thompson mean cumulative regret (s) at rounds [20, 50, 100, 200, 500]: 0.58, 1.92, 5.50, 9.01, 11.39
+X2 plan-feature model mean cumulative regret (s) at rounds [20, 50, 100, 200, 500]: 0.09, 0.23, 0.44, 0.90, 2.22

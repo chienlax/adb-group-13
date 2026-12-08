@@ -1,0 +1,21 @@
+X2 held-out q1_wh1 median time (s): H0=0.2463 H1=0.1091 H2=0.2361 H3=0.2352 H4=0.4217; fastest H1
+X2 held-out q1_wh2 median time (s): H0=0.2128 H1=0.1154 H2=0.2124 H3=0.2243 H4=0.4473; fastest H1
+X2 held-out q1_wh3 median time (s): H0=0.1945 H1=0.1100 H2=0.2022 H3=0.1854 H4=0.4237; fastest H1
+X2 held-out q1_wh4 median time (s): H0=0.1759 H1=0.1075 H2=0.1953 H3=0.1822 H4=0.4191; fastest H1
+X2 held-out q1_wh5 median time (s): H0=0.1849 H1=0.1040 H2=0.1739 H3=0.1848 H4=0.4091; fastest H1
+X2 held-out q1_wh6 median time (s): H0=0.1571 H1=0.1027 H2=0.1677 H3=0.1766 H4=0.4003; fastest H1
+X2 held-out q1_wh7 median time (s): H0=0.1622 H1=0.1108 H2=0.1538 H3=0.1577 H4=0.4157; fastest H1
+X2 held-out q2_city000 median time (s): H0=0.0048 H1=0.0663 H2=0.0058 H3=0.0055 H4=0.4770; fastest H0
+X2 held-out q2_city001 median time (s): H0=0.0050 H1=0.0679 H2=0.0049 H3=0.0031 H4=0.4601; fastest H3
+X2 held-out q2_city003 median time (s): H0=0.0027 H1=0.0639 H2=0.0047 H3=0.0028 H4=0.4480; fastest H0
+X2 held-out q2_city030 median time (s): H0=0.0022 H1=0.0630 H2=0.0033 H3=0.0037 H4=0.3582; fastest H0
+X2 held-out q2_city120 median time (s): H0=0.0044 H1=0.0040 H2=0.0026 H3=0.0020 H4=0.0021; fastest H3
+X2 held-out q3_cat1-sub0 median time (s): H0=0.0455 H1=0.0871 H2=0.0532 H3=0.0462 H4=0.3626; fastest H0
+X2 held-out q3_cat2-sub2 median time (s): H0=0.0632 H1=0.0891 H2=0.0572 H3=0.0569 H4=0.3624; fastest H3
+X2 held-out q3_cat4-sub1 median time (s): H0=0.0284 H1=0.0751 H2=0.0205 H3=0.0285 H4=0.3479; fastest H2
+X2 held-out q3_cat8-sub5 median time (s): H0=0.0129 H1=0.0694 H2=0.0123 H3=0.0146 H4=0.3334; fastest H2
+X2 held-out q4_y2021 median time (s): H0=0.0531 H1=0.0545 H2=0.1283 H3=0.0561 H4=0.1309; fastest H0
+X2 held-out q4_y2022 median time (s): H0=0.0499 H1=0.0491 H2=0.1285 H3=0.0554 H4=0.1246; fastest H1
+X2 held-out q4_y2023 median time (s): H0=0.0434 H1=0.0427 H2=0.0805 H3=0.0481 H4=0.1178; fastest H1
+X2 held-out q4_y2025 median time (s): H0=0.0307 H1=0.0343 H2=0.0405 H3=0.0310 H4=0.0354; fastest H0
+X2 held-out queries: 20; hidden test plans: 10

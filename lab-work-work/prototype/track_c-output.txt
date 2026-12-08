@@ -1,0 +1,82 @@
+C1 EX of the four lecture questions: 0.5000
+C1 VES of the four lecture questions: 0.3750
+C3 california_schools EX without evidence: 0.1124 (10/89), errors 26, timeouts 0
+C3 california_schools EX without evidence, simple: 0.1852 (10/54)
+C3 california_schools EX without evidence, moderate: 0.0000 (0/30)
+C3 california_schools EX without evidence, challenging: 0.0000 (0/5)
+C3 california_schools EX with evidence: 0.1573 (14/89), errors 25, timeouts 0
+C3 california_schools EX with evidence, simple: 0.2037 (11/54)
+C3 california_schools EX with evidence, moderate: 0.1000 (3/30)
+C3 california_schools EX with evidence, challenging: 0.0000 (0/5)
+C3 california_schools gold queries that failed: 0
+C3 california_schools wall time in s: 1.0
+C3 superhero EX without evidence: 0.3721 (48/129), errors 8, timeouts 0
+C3 superhero EX without evidence, simple: 0.4815 (39/81)
+C3 superhero EX without evidence, moderate: 0.2424 (8/33)
+C3 superhero EX without evidence, challenging: 0.0667 (1/15)
+C3 superhero EX with evidence: 0.6512 (84/129), errors 9, timeouts 0
+C3 superhero EX with evidence, simple: 0.7654 (62/81)
+C3 superhero EX with evidence, moderate: 0.5455 (18/33)
+C3 superhero EX with evidence, challenging: 0.2667 (4/15)
+C3 superhero gold queries that failed: 0
+C3 superhero wall time in s: 0.2
+C3 student_club EX without evidence: 0.2848 (45/158), errors 17, timeouts 0
+C3 student_club EX without evidence, simple: 0.3960 (40/101)
+C3 student_club EX without evidence, moderate: 0.1042 (5/48)
+C3 student_club EX without evidence, challenging: 0.0000 (0/9)
+C3 student_club EX with evidence: 0.4747 (75/158), errors 32, timeouts 0
+C3 student_club EX with evidence, simple: 0.6139 (62/101)
+C3 student_club EX with evidence, moderate: 0.2500 (12/48)
+C3 student_club EX with evidence, challenging: 0.1111 (1/9)
+C3 student_club gold queries that failed: 0
+C3 student_club wall time in s: 0.1
+C3 all three databases EX without evidence: 0.2739 (103/376), errors 51, timeouts 0
+C3 all three databases EX without evidence, simple: 0.3771 (89/236)
+C3 all three databases EX without evidence, moderate: 0.1171 (13/111)
+C3 all three databases EX without evidence, challenging: 0.0345 (1/29)
+C3 all three databases EX with evidence: 0.4601 (173/376), errors 66, timeouts 0
+C3 all three databases EX with evidence, simple: 0.5720 (135/236)
+C3 all three databases EX with evidence, moderate: 0.2973 (33/111)
+C3 all three databases EX with evidence, challenging: 0.1724 (5/29)
+C3 all three databases gold queries that failed: 0
+C3 total wall time of the full evaluation in s: 2.1
+C1 unchanged questions of the lab database: 93 of 158; simple 71, moderate 19, challenging 3
+C1 unchanged questions whose predictions give another result on the 2023 database: 0
+C3 93 unchanged questions EX without evidence: 0.3441 (32/93), errors 9, timeouts 0
+C3 93 unchanged questions EX without evidence, simple: 0.4085 (29/71)
+C3 93 unchanged questions EX without evidence, moderate: 0.1579 (3/19)
+C3 93 unchanged questions EX without evidence, challenging: 0.0000 (0/3)
+C3 93 unchanged questions EX with evidence: 0.5914 (55/93), errors 14, timeouts 0
+C3 93 unchanged questions EX with evidence, simple: 0.6761 (48/71)
+C3 93 unchanged questions EX with evidence, moderate: 0.3158 (6/19)
+C3 93 unchanged questions EX with evidence, challenging: 0.3333 (1/3)
+C3 93 unchanged questions gold queries that failed: 0
+C1 sample rule: student_club, unchanged questions only (question, evidence, gold SQL, difficulty and gold result equal in the releases of 2023 and 2024), seed 0, quota {'simple': 10, 'moderate': 7, 'challenging': 3} per difficulty from random.Random(seed).sample, smallest seed from 0 with at least 3 more hits with evidence, 2 fixed and 6 failed with evidence
+C1 sample question ids: [1321, 1326, 1335, 1350, 1372, 1377, 1391, 1401, 1403, 1414, 1417, 1419, 1429, 1442, 1444, 1449, 1453, 1457, 1459, 1464]
+C1-C3 sample EX without evidence: 0.3000 (6/20), errors 3, timeouts 0
+C1-C3 sample EX without evidence, simple: 0.5000 (5/10)
+C1-C3 sample EX without evidence, moderate: 0.1429 (1/7)
+C1-C3 sample EX without evidence, challenging: 0.0000 (0/3)
+C1-C3 sample EX with evidence: 0.5000 (10/20), errors 4, timeouts 0
+C1-C3 sample EX with evidence, simple: 0.7000 (7/10)
+C1-C3 sample EX with evidence, moderate: 0.2857 (2/7)
+C1-C3 sample EX with evidence, challenging: 0.3333 (1/3)
+C1-C3 sample gold queries that failed: 0
+C3 seeds 0 to 1999 whose sample meets the sample rule: 1734 (86.7%)
+C3 fixed by evidence (question ids): [1335, 1377, 1401, 1417, 1429]
+C3 broken by evidence (question ids): [1321]
+C3 still wrong with evidence (question ids): [1350, 1391, 1403, 1442, 1444, 1449, 1453, 1457, 1464]
+C2 failed predictions with evidence in the sample: 10
+C3 1350 stored expense_date of 'Post Cards, Posters': ('ok', {('2019-08-20',)})
+C3 1350 prediction with evidence, date in the stored format: ('ok', {('Closed',)}); equals gold True
+C3 1391 rows of major named Finance, Physics: ('ok', {('Finance', 1), ('Physics', 1)})
+C3 1391 members with major Finance or Physics: ('ok', set())
+C3 1449 prediction with evidence, full name split into first and last name, equals gold: True
+C3 1457 prediction with evidence, full name split into first and last name, equals gold: True
+C3 1457 prediction without evidence, full name split into first and last name, equals gold: True
+C3 1453 AVG(cost) over all expenses, over parking expenses: (('ok', {(65.1890625,)}), ('ok', {(6.0,)}))
+C3 1453 parking expenses: count, min cost, max cost: ('ok', {(3, 6.0, 6.0)})
+C3 1453 query that follows the evidence (parking average): ('ok', set())
+C3 1464 prediction with evidence, date in the stored format: ('ok', {('Sacha Harrison', 50), ('Carlo Jacobs', 50)}); equals gold False
+C3 1464 same, full name split into first and last name, equals gold: True
+C1 sample run time in s (median of 5): 0.00

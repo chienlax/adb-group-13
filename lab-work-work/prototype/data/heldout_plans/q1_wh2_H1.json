@@ -1,0 +1,136 @@
+{
+ "Plan": {
+  "Node Type": "Aggregate",
+  "Strategy": "Plain",
+  "Partial Mode": "Simple",
+  "Parallel Aware": false,
+  "Async Capable": false,
+  "Startup Cost": 31616.18,
+  "Total Cost": 31616.19,
+  "Plan Rows": 1,
+  "Plan Width": 40,
+  "Actual Rows": 1,
+  "Actual Loops": 1,
+  "Plans": [
+   {
+    "Node Type": "Hash Join",
+    "Parent Relationship": "Outer",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Join Type": "Inner",
+    "Startup Cost": 11136.21,
+    "Total Cost": 31615.57,
+    "Plan Rows": 61,
+    "Plan Width": 10,
+    "Actual Rows": 59354,
+    "Actual Loops": 1,
+    "Inner Unique": true,
+    "Hash Cond": "(i.product_id = p.product_id)",
+    "Plans": [
+     {
+      "Node Type": "Hash Join",
+      "Parent Relationship": "Outer",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Join Type": "Inner",
+      "Startup Cost": 10494.21,
+      "Total Cost": 30973.41,
+      "Plan Rows": 61,
+      "Plan Width": 14,
+      "Actual Rows": 59354,
+      "Actual Loops": 1,
+      "Inner Unique": true,
+      "Hash Cond": "(i.order_id = o.order_id)",
+      "Plans": [
+       {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "order_items",
+        "Alias": "i",
+        "Startup Cost": 0.0,
+        "Total Cost": 17654.93,
+        "Plan Rows": 1075893,
+        "Plan Width": 18,
+        "Actual Rows": 1075893,
+        "Actual Loops": 1
+       },
+       {
+        "Node Type": "Hash",
+        "Parent Relationship": "Inner",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 10494.0,
+        "Total Cost": 10494.0,
+        "Plan Rows": 17,
+        "Plan Width": 4,
+        "Actual Rows": 42339,
+        "Actual Loops": 1,
+        "Hash Buckets": 65536,
+        "Original Hash Buckets": 1024,
+        "Hash Batches": 1,
+        "Original Hash Batches": 1,
+        "Peak Memory Usage": 2001,
+        "Plans": [
+         {
+          "Node Type": "Seq Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "orders",
+          "Alias": "o",
+          "Startup Cost": 0.0,
+          "Total Cost": 10494.0,
+          "Plan Rows": 17,
+          "Plan Width": 4,
+          "Actual Rows": 42339,
+          "Actual Loops": 1,
+          "Filter": "((warehouse = 'wh2'::text) AND (country = 'country2'::text) AND (carrier = 'carrier2'::text) AND (zone = 'zone2'::text) AND (depot = 'depot2'::text))",
+          "Rows Removed by Filter": 257661
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "Node Type": "Hash",
+      "Parent Relationship": "Inner",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 392.0,
+      "Total Cost": 392.0,
+      "Plan Rows": 20000,
+      "Plan Width": 4,
+      "Actual Rows": 20000,
+      "Actual Loops": 1,
+      "Hash Buckets": 32768,
+      "Original Hash Buckets": 32768,
+      "Hash Batches": 1,
+      "Original Hash Batches": 1,
+      "Peak Memory Usage": 960,
+      "Plans": [
+       {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "products",
+        "Alias": "p",
+        "Startup Cost": 0.0,
+        "Total Cost": 392.0,
+        "Plan Rows": 20000,
+        "Plan Width": 4,
+        "Actual Rows": 20000,
+        "Actual Loops": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "Planning Time": 0.899,
+ "Triggers": [],
+ "Execution Time": 117.566
+}

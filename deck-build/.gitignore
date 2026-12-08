@@ -1,0 +1,6 @@
+__pycache__/
+out/
+render/
+scratch/*.pptx
+scratch/*.png
+scratch/*.pdf

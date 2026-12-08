@@ -1,0 +1,144 @@
+{
+ "Plan": {
+  "Node Type": "Aggregate",
+  "Strategy": "Plain",
+  "Partial Mode": "Simple",
+  "Parallel Aware": false,
+  "Async Capable": false,
+  "Startup Cost": 60298.53,
+  "Total Cost": 60298.54,
+  "Plan Rows": 1,
+  "Plan Width": 40,
+  "Actual Rows": 1,
+  "Actual Loops": 1,
+  "Plans": [
+   {
+    "Node Type": "Merge Join",
+    "Parent Relationship": "Outer",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Join Type": "Inner",
+    "Startup Cost": 60181.35,
+    "Total Cost": 60297.24,
+    "Plan Rows": 129,
+    "Plan Width": 10,
+    "Actual Rows": 2049,
+    "Actual Loops": 1,
+    "Inner Unique": true,
+    "Merge Cond": "(i.order_id = o.order_id)",
+    "Plans": [
+     {
+      "Node Type": "Sort",
+      "Parent Relationship": "Outer",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 51172.55,
+      "Total Cost": 51177.13,
+      "Plan Rows": 1829,
+      "Plan Width": 14,
+      "Actual Rows": 31508,
+      "Actual Loops": 1,
+      "Sort Key": [
+       "i.order_id"
+      ],
+      "Sort Method": "quicksort",
+      "Sort Space Used": 1999,
+      "Sort Space Type": "Memory",
+      "Plans": [
+       {
+        "Node Type": "Merge Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Inner",
+        "Startup Cost": 0.71,
+        "Total Cost": 51073.45,
+        "Plan Rows": 1829,
+        "Plan Width": 14,
+        "Actual Rows": 31509,
+        "Actual Loops": 1,
+        "Inner Unique": false,
+        "Merge Cond": "(p.product_id = i.product_id)",
+        "Plans": [
+         {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "products_pkey",
+          "Relation Name": "products",
+          "Alias": "p",
+          "Startup Cost": 0.29,
+          "Total Cost": 779.29,
+          "Plan Rows": 34,
+          "Plan Width": 4,
+          "Actual Rows": 344,
+          "Actual Loops": 1,
+          "Filter": "((category = 'cat2'::text) AND (subcategory = 'cat2-sub2'::text))",
+          "Rows Removed by Filter": 19656
+         },
+         {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Inner",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "order_items_product_id",
+          "Relation Name": "order_items",
+          "Alias": "i",
+          "Startup Cost": 0.43,
+          "Total Cost": 47586.06,
+          "Plan Rows": 1075893,
+          "Plan Width": 18,
+          "Actual Rows": 1075843,
+          "Actual Loops": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "Node Type": "Sort",
+      "Parent Relationship": "Inner",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 9008.79,
+      "Total Cost": 9061.52,
+      "Plan Rows": 21091,
+      "Plan Width": 4,
+      "Actual Rows": 21091,
+      "Actual Loops": 1,
+      "Sort Key": [
+       "o.order_id"
+      ],
+      "Sort Method": "quicksort",
+      "Sort Space Used": 769,
+      "Sort Space Type": "Memory",
+      "Plans": [
+       {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Startup Cost": 0.0,
+        "Total Cost": 7494.0,
+        "Plan Rows": 21091,
+        "Plan Width": 4,
+        "Actual Rows": 21091,
+        "Actual Loops": 1,
+        "Filter": "(status = 'returned'::text)",
+        "Rows Removed by Filter": 278909
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "Planning Time": 1.643,
+ "Triggers": [],
+ "Execution Time": 326.622
+}

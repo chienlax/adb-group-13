@@ -1,0 +1,21 @@
+query,hint_set,disabled,median_seconds,join_operators,top_join_estimated_rows,top_join_actual_rows
+q1,H0,none,1.1704,NestLoop>NestLoop,82,718663
+q1,H1,enable_nestloop,0.2846,HashJoin>HashJoin,82,718663
+q1,H2,enable_hashjoin,1.1643,NestLoop>NestLoop,82,718663
+q1,H3,enable_mergejoin,1.1538,NestLoop>NestLoop,82,718663
+q1,H4,enable_nestloop enable_hashjoin,0.7842,MergeJoin>MergeJoin,82,718663
+q2,H0,none,0.0027,NestLoop>NestLoop,129,224
+q2,H1,enable_nestloop,0.0633,HashJoin>HashJoin,129,224
+q2,H2,enable_hashjoin,0.0025,NestLoop>NestLoop,129,224
+q2,H3,enable_mergejoin,0.0024,NestLoop>NestLoop,129,224
+q2,H4,enable_nestloop enable_hashjoin,0.4325,MergeJoin>MergeJoin,129,224
+q3,H0,none,0.1034,HashJoin>HashJoin,4599,9901
+q3,H1,enable_nestloop,0.0988,HashJoin>HashJoin,4599,9901
+q3,H2,enable_hashjoin,0.1276,MergeJoin>NestLoop,4599,9901
+q3,H3,enable_mergejoin,0.0987,HashJoin>HashJoin,4599,9901
+q3,H4,enable_nestloop enable_hashjoin,0.4203,MergeJoin>MergeJoin,4599,9901
+q4,H0,none,0.0389,HashJoin,96452,96739
+q4,H1,enable_nestloop,0.0401,HashJoin,96452,96739
+q4,H2,enable_hashjoin,0.0756,MergeJoin,96452,96739
+q4,H3,enable_mergejoin,0.0385,HashJoin,96452,96739
+q4,H4,enable_nestloop enable_hashjoin,0.0742,MergeJoin,96452,96739

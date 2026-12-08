@@ -1,0 +1,88 @@
+{
+ "Plan": {
+  "Node Type": "Aggregate",
+  "Strategy": "Plain",
+  "Partial Mode": "Simple",
+  "Parallel Aware": false,
+  "Async Capable": false,
+  "Startup Cost": 10240.14,
+  "Total Cost": 10240.15,
+  "Plan Rows": 1,
+  "Plan Width": 40,
+  "Actual Rows": 1,
+  "Actual Loops": 1,
+  "Plans": [
+   {
+    "Node Type": "Hash Join",
+    "Parent Relationship": "Outer",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Join Type": "Inner",
+    "Startup Cost": 1627.95,
+    "Total Cost": 9999.52,
+    "Plan Rows": 48124,
+    "Plan Width": 6,
+    "Actual Rows": 48284,
+    "Actual Loops": 1,
+    "Inner Unique": true,
+    "Hash Cond": "(o.customer_id = c.customer_id)",
+    "Plans": [
+     {
+      "Node Type": "Seq Scan",
+      "Parent Relationship": "Outer",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "orders",
+      "Alias": "o",
+      "Startup Cost": 0.0,
+      "Total Cost": 8244.0,
+      "Plan Rows": 48594,
+      "Plan Width": 10,
+      "Actual Rows": 48636,
+      "Actual Loops": 1,
+      "Filter": "((order_year >= 2025) AND (status <> 'cancelled'::text))",
+      "Rows Removed by Filter": 251364
+     },
+     {
+      "Node Type": "Hash",
+      "Parent Relationship": "Inner",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 1009.0,
+      "Total Cost": 1009.0,
+      "Plan Rows": 49516,
+      "Plan Width": 4,
+      "Actual Rows": 49516,
+      "Actual Loops": 1,
+      "Hash Buckets": 65536,
+      "Original Hash Buckets": 65536,
+      "Hash Batches": 1,
+      "Original Hash Batches": 1,
+      "Peak Memory Usage": 2253,
+      "Plans": [
+       {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "customers",
+        "Alias": "c",
+        "Startup Cost": 0.0,
+        "Total Cost": 1009.0,
+        "Plan Rows": 49516,
+        "Plan Width": 4,
+        "Actual Rows": 49516,
+        "Actual Loops": 1,
+        "Filter": "(segment <> 'vip'::text)",
+        "Rows Removed by Filter": 484
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "Planning Time": 0.401,
+ "Triggers": [],
+ "Execution Time": 34.75
+}

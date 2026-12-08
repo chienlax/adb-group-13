@@ -1,0 +1,7 @@
+DATA rows: {'customers': 50000, 'products': 20000, 'orders': 300000, 'order_items': 1075893}
+DATA database size MB: 133.8
+DATA pgdata directory size MB: 182.9
+DATA generation seconds: 0.7
+DATA server start seconds: 0.3
+DATA create, load, index, analyze seconds: 7.0
+DATA total seconds: 8.3

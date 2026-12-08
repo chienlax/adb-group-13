@@ -1,0 +1,30 @@
+B1 q1_H0: join_operators ['Nested Loop', 'Nested Loop'], top_join_estimated_rows 82, top_join_actual_rows 718663
+B1 q1_H1: join_operators ['Hash Join', 'Hash Join'], top_join_estimated_rows 82, top_join_actual_rows 718663
+B1 q1_H2: join_operators ['Nested Loop', 'Nested Loop'], top_join_estimated_rows 82, top_join_actual_rows 718663
+B1 q1_H3: join_operators ['Nested Loop', 'Nested Loop'], top_join_estimated_rows 82, top_join_actual_rows 718663
+B1 q1_H4: join_operators ['Merge Join', 'Merge Join'], top_join_estimated_rows 82, top_join_actual_rows 718663
+B1 q2_H0: join_operators ['Nested Loop', 'Nested Loop'], top_join_estimated_rows 129, top_join_actual_rows 224
+B1 q2_H1: join_operators ['Hash Join', 'Hash Join'], top_join_estimated_rows 129, top_join_actual_rows 224
+B1 q2_H2: join_operators ['Nested Loop', 'Nested Loop'], top_join_estimated_rows 129, top_join_actual_rows 224
+B1 q2_H3: join_operators ['Nested Loop', 'Nested Loop'], top_join_estimated_rows 129, top_join_actual_rows 224
+B1 q2_H4: join_operators ['Merge Join', 'Merge Join'], top_join_estimated_rows 129, top_join_actual_rows 224
+B1 q3_H0: join_operators ['Hash Join', 'Hash Join'], top_join_estimated_rows 4599, top_join_actual_rows 9901
+B1 q3_H1: join_operators ['Hash Join', 'Hash Join'], top_join_estimated_rows 4599, top_join_actual_rows 9901
+B1 q3_H2: join_operators ['Merge Join', 'Nested Loop'], top_join_estimated_rows 4599, top_join_actual_rows 9901
+B1 q3_H3: join_operators ['Hash Join', 'Hash Join'], top_join_estimated_rows 4599, top_join_actual_rows 9901
+B1 q3_H4: join_operators ['Merge Join', 'Merge Join'], top_join_estimated_rows 4599, top_join_actual_rows 9901
+B1 q4_H0: join_operators ['Hash Join'], top_join_estimated_rows 96452, top_join_actual_rows 96739
+B1 q4_H1: join_operators ['Hash Join'], top_join_estimated_rows 96452, top_join_actual_rows 96739
+B1 q4_H2: join_operators ['Merge Join'], top_join_estimated_rows 96452, top_join_actual_rows 96739
+B1 q4_H3: join_operators ['Hash Join'], top_join_estimated_rows 96452, top_join_actual_rows 96739
+B1 q4_H4: join_operators ['Merge Join'], top_join_estimated_rows 96452, top_join_actual_rows 96739
+HIDDEN bushy_H0: join_operators ['Hash Join', 'Hash Join', 'Hash Join'], top_join_estimated_rows 10415, top_join_actual_rows 1060
+HIDDEN bushy_H1: join_operators ['Hash Join', 'Hash Join', 'Hash Join'], top_join_estimated_rows 10415, top_join_actual_rows 1060
+HIDDEN bushy_H2: join_operators ['Merge Join', 'Nested Loop', 'Nested Loop'], top_join_estimated_rows 10415, top_join_actual_rows 1060
+HIDDEN bushy_H3: join_operators ['Hash Join', 'Hash Join', 'Hash Join'], top_join_estimated_rows 10415, top_join_actual_rows 1060
+HIDDEN bushy_H4: join_operators ['Merge Join', 'Merge Join', 'Merge Join'], top_join_estimated_rows 10415, top_join_actual_rows 1060
+HIDDEN nojoin_H0: join_operators [], top_join_estimated_rows None, top_join_actual_rows None
+HIDDEN nojoin_H1: join_operators [], top_join_estimated_rows None, top_join_actual_rows None
+HIDDEN nojoin_H2: join_operators [], top_join_estimated_rows None, top_join_actual_rows None
+HIDDEN nojoin_H3: join_operators [], top_join_estimated_rows None, top_join_actual_rows None
+HIDDEN nojoin_H4: join_operators [], top_join_estimated_rows None, top_join_actual_rows None

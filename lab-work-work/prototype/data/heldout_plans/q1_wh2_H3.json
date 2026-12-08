@@ -1,0 +1,121 @@
+{
+ "Plan": {
+  "Node Type": "Aggregate",
+  "Strategy": "Plain",
+  "Partial Mode": "Simple",
+  "Parallel Aware": false,
+  "Async Capable": false,
+  "Startup Cost": 10857.69,
+  "Total Cost": 10857.7,
+  "Plan Rows": 1,
+  "Plan Width": 40,
+  "Actual Rows": 1,
+  "Actual Loops": 1,
+  "Plans": [
+   {
+    "Node Type": "Nested Loop",
+    "Parent Relationship": "Outer",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Join Type": "Inner",
+    "Startup Cost": 4.75,
+    "Total Cost": 10857.07,
+    "Plan Rows": 61,
+    "Plan Width": 10,
+    "Actual Rows": 59354,
+    "Actual Loops": 1,
+    "Inner Unique": true,
+    "Plans": [
+     {
+      "Node Type": "Nested Loop",
+      "Parent Relationship": "Outer",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Join Type": "Inner",
+      "Startup Cost": 4.46,
+      "Total Cost": 10838.41,
+      "Plan Rows": 61,
+      "Plan Width": 14,
+      "Actual Rows": 59354,
+      "Actual Loops": 1,
+      "Inner Unique": false,
+      "Plans": [
+       {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Startup Cost": 0.0,
+        "Total Cost": 10494.0,
+        "Plan Rows": 17,
+        "Plan Width": 4,
+        "Actual Rows": 42339,
+        "Actual Loops": 1,
+        "Filter": "((warehouse = 'wh2'::text) AND (country = 'country2'::text) AND (carrier = 'carrier2'::text) AND (zone = 'zone2'::text) AND (depot = 'depot2'::text))",
+        "Rows Removed by Filter": 257661
+       },
+       {
+        "Node Type": "Bitmap Heap Scan",
+        "Parent Relationship": "Inner",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "order_items",
+        "Alias": "i",
+        "Startup Cost": 4.46,
+        "Total Cost": 20.22,
+        "Plan Rows": 4,
+        "Plan Width": 18,
+        "Actual Rows": 1,
+        "Actual Loops": 42339,
+        "Recheck Cond": "(o.order_id = order_id)",
+        "Rows Removed by Index Recheck": 0,
+        "Exact Heap Blocks": 59350,
+        "Lossy Heap Blocks": 0,
+        "Plans": [
+         {
+          "Node Type": "Bitmap Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Index Name": "order_items_order_id",
+          "Startup Cost": 0.0,
+          "Total Cost": 4.46,
+          "Plan Rows": 4,
+          "Plan Width": 0,
+          "Actual Rows": 1,
+          "Actual Loops": 42339,
+          "Index Cond": "(order_id = o.order_id)"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "Node Type": "Index Only Scan",
+      "Parent Relationship": "Inner",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "products_pkey",
+      "Relation Name": "products",
+      "Alias": "p",
+      "Startup Cost": 0.29,
+      "Total Cost": 0.31,
+      "Plan Rows": 1,
+      "Plan Width": 4,
+      "Actual Rows": 1,
+      "Actual Loops": 59354,
+      "Index Cond": "(product_id = i.product_id)",
+      "Rows Removed by Index Recheck": 0,
+      "Heap Fetches": 59354
+     }
+    ]
+   }
+  ]
+ },
+ "Planning Time": 0.184,
+ "Triggers": [],
+ "Execution Time": 260.115
+}

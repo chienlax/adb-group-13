@@ -1,0 +1,150 @@
+[1 keys] keys=[3, 5, 6, 8, 11, 12, 30, 34, 36, 41, 43, 46] positions=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+[1 fit] least-squares line p = 0.208 key + 0.735; hand line p = key/4
+[1 errors] p_hat = key/4: 3:0.75, 5:1.25, 6:1.5, 8:2, 11:2.75, 12:3, 30:7.5, 34:8.5, 36:9, 41:10.25, 43:10.75, 46:11.5
+[1 errors] e = p - p_hat per key: 3:-0.75, 5:-0.25, 6:+0.50, 8:+1.00, 11:+1.25, 12:+2.00, 30:-1.50, 34:-1.50, 36:-1.00, 41:-1.25, 43:-0.75, 46:-0.50
+[1 errors] min error -1.50 (over-prediction), max error +2.00 (under-prediction)
+[1 errors] least-squares line: min -1.36, max +1.77
+[1 lookup] key 34: p_hat=8.50, range [7.00, 10.50] -> positions 7..10 (4 slots), found at 7, 2 comparisons vs 4 for binary search over all 12
+[1 lookup] key 12: p_hat=3.00, range [1.50, 5.00] -> positions 2..5 (4 slots), found at 5, 2 comparisons vs 3 for binary search over all 12
+[1 lookup] key 30: p_hat=7.50, range [6.00, 9.50] -> positions 6..9 (4 slots), found at 6, 2 comparisons vs 4 for binary search over all 12
+[1 lookup] absent key 20: p_hat=5.00, positions 4..7, lower bound at 6 (key 30)
+[1 absent] key 13: p_hat=3.25, stored-key window 2..5, lower bound at 6 (key 30), inside stored-key window: False; lower-bound window 2..6, inside: True
+[1 absent] key 20: p_hat=5.00, stored-key window 4..7, lower bound at 6 (key 30), inside stored-key window: True; lower-bound window 4..8, inside: True
+[1 absent] keys 0..49 whose lower bound lies outside the stored-key window: [13, 14, 15, 47, 48, 49] (47-49 lie past the last key, lower bound N = 12)
+[1 rmi] key 3: stage-1 p_hat=0.75, expert floor(2*p_hat/12) = 0
+[1 rmi] key 12: stage-1 p_hat=3.00, expert floor(2*p_hat/12) = 0
+[1 rmi] key 30: stage-1 p_hat=7.50, expert floor(2*p_hat/12) = 1
+[1 rmi] key 46: stage-1 p_hat=11.50, expert floor(2*p_hat/12) = 1
+[1 rmi] expert 0: keys [3, 5, 6, 8, 11, 12], line p = 0.53 key -1.46, errors [-0.37, +0.28] width 0.65
+[1 rmi] expert 1: keys [30, 34, 36, 41, 43, 46], line p = 0.31 key -3.34, errors [-0.37, +0.18] width 0.55
+[1 rmi] key 34 via expert 1: p_hat=7.20, range [6.83, 7.38], positions 7..7
+[1 rmi] one line error width 3.50 vs RMI widths 0.65, 0.55
+[1 hash] model slots [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]: 0 conflicts; random slots [11, 5, 6, 4, 11, 8, 6, 10, 8, 1, 11, 6]: 5 conflicts
+[1 hash] expected share of keys in conflict, random hash, n = m = 12: 1 - (1 - (1-1/m)^n) m/n = 0.352; for large n = m: 1/e = 0.368
+[1 btree] B-tree 100M records, page 100: levels log_100(1e8) = 4; 100M -> 1M -> 10k -> 100 -> 1
+[1 btree] precision gain per page 1/100; 50 cycles x 8 SIMD ops = 400 operations (LI line 76)
+[1 results] Map data: B-tree page 128 lookup 265 ns vs RMI 100k 82 ns: speed-up 3.23x (paper prints 3.21x), time saved 69% (LI lines 30, 193)
+[1 results] Map size 13.11 MB vs 1.53 MB: 8.6x smaller (LI line 193)
+[1 bloom] FPR_O with FPR_tau = FPR_B = p*/2, p* = 1%: 0.00998 <= 0.01
+[1 bloom] 2.04 MB -> 1.31 MB: 35.8% smaller (paper: 36%); 3.06 -> 2.59 MB: 15.4% (paper: 15%) (LI line 327)
+[1 results] paper reading: '70% faster' in the abstract matches 69% less lookup time, which is a 3.2x speed-up
+[1 quoted] 70% faster, an order of magnitude less memory (LI 30)
+[1 quoted] naive NN 1250 predictions/s, 80,000 ns; B-tree 300 ns; binary search 900 ns (LI 102)
+[1 quoted] 200M web-server log records, 2 layers x 32 neurons (LI 100)
+[1 quoted] LIF model execution about 30 ns (LI 116)
+[1 quoted] RMI 10k to 200k second-stage models; 1.5-3x faster, up to two orders of magnitude smaller (LI 217)
+[1 quoted] Fig 4 Map: B-tree p128 13.11 MB 265 ns; RMI 10k 0.15 MB 98 ns; 100k 1.53 MB 82 ns (LI 193)
+[1 quoted] Fig 4 Web: B-tree p128 12.98 MB 260 ns; RMI 200k 3.05 MB 126 ns (LI 193)
+[1 quoted] Fig 4 Log-normal: B-tree p128 12.46 MB 263 ns; RMI 200k 3.05 MB 146 ns (LI 193)
+[1 quoted] random hash 100M keys in 100M slots: about 33% conflicts (LI 255)
+[1 quoted] Fig 8 conflicts: Map 35.3% -> 7.9% (77.5%); Web 35.3% -> 24.7% (30.0%); Log-normal 35.4% -> 25.9% (26.7%) (LI 279)
+[1 quoted] model hash 25-40 ns (LI 275)
+[1 quoted] Bloom 1B records 1.76 GB; 0.01% FPR 2.23 GB (LI 289)
+[1 quoted] phishing 1.7M URLs; Bloom 1% FPR 2.04 MB; GRU 0.0259 MB; tau for 0.5%, FNR 55%; total 1.31 MB, 36%; 0.1%: 3.06 -> 2.59 MB, 15% (LI 325-327)
+[1 quoted] string keys: 1102 ns biased binary vs 658 ns quaternary (LI 251)
+[1 quoted] average position error grows as O(sqrt N) (LI 549)
+[2 example] true times {'Qa': {'H0': 2.0, 'H1': 95.0, 'H2': 2.1}, 'Qb': {'H0': 30.0, 'H1': 10.0, 'H2': 33.0}}
+[2 example] Qa: best H0; regret per hint set H0:0.0s, H1:93.0s, H2:0.1s
+[2 example] Qb: best H1; regret per hint set H0:20.0s, H1:0.0s, H2:23.0s
+[2 example] Qb H1 vs H0: 3x faster; Qa H1 vs H0: 47.5x slower
+[2 example] paper regret (squared) Qb choosing H0: 400 s^2
+[2 thompson] theta1 predicts {'H0': 25.0, 'H1': 40.0, 'H2': 31.0} -> picks H0
+[2 thompson] theta2 predicts {'H0': 26.0, 'H1': 12.0, 'H2': 30.0} -> picks H1
+[2 thompson] mean of the two models {'H0': 25.5, 'H1': 26.0, 'H2': 30.5} -> picks H0
+[2 action] k = 48 hint sets, n = 5 relations: O(k) = 48 choices vs k*2^n = 1536 (BAO 75, 253)
+[2 toy] default: mean cumulative regret after 500 runs 1000 s, 95th percentile 1000 s, share still losing >1.5 s/run in last 100 runs 100.0%
+[2 toy] greedy: mean cumulative regret after 500 runs 297 s, 95th percentile 1013 s, share still losing >1.5 s/run in last 100 runs 24.5%
+[2 toy] thompson: mean cumulative regret after 500 runs 103 s, 95th percentile 206 s, share still losing >1.5 s/run in last 100 runs 0.3%
+[2 toy] toy means {'H0': 12.0, 'H1': 10.0, 'H2': 15.0}, noise sd of log time 0.4, 1000 seeds
+[2 results] N1-16 cost $4.60 -> $2.20: 52% lower (BAO 259)
+[2 results] Q-error example: predict 30 s, true 10 s -> 2.0
+[2 quoted] 16b 3x faster without loop joins; 24b almost 50x slower (BAO 33)
+[2 quoted] earlier RL optimizers need days of training; 100x tail regressions (BAO 19, 27)
+[2 quoted] Bao: about 1 hour of training (BAO 29)
+[2 quoted] 48 hint sets over {hash, merge, loop} x {sequential, index, index only}; k = 2000, n = 100 (BAO 253)
+[2 quoted] workloads: IMDb 7.2 GB 5000 queries; Stack 100 GB 5000; Corp 1 TB 2000 (BAO 201)
+[2 quoted] N1-16: $4.60 -> $2.20, over six hours -> just over three hours (BAO 259)
+[2 quoted] vs commercial system: about 20% reduction on N1-16 (BAO 267)
+[2 quoted] N1-8 99th percentile: 130 s -> under 20 s (BAO 273)
+[2 quoted] match PostgreSQL within 1 hour, beat within 2 hours; commercial: 90 min, 3 hours (BAO 275)
+[2 quoted] Q-error = max(x/y, y/x) - 1; peak misprediction 300% (BAO 282, 299)
+[2 quoted] random forest and linear regression fail to match PostgreSQL (BAO 307)
+[2 quoted] best single hint set (disable loop joins) is worse than PostgreSQL (BAO 311)
+[2 quoted] bad hint set CJ (100x worse) chosen once, 1/49 (BAO 323)
+[2 quoted] planning time max: PostgreSQL 140 ms, commercial 165 ms, Bao 210 ms (BAO 337-341)
+[2 quoted] convergence: Neo 24 hours, Bao 1 hour (BAO 329)
+[2 quoted] 113 JOB queries: 3 regressions under 3 s, 10 gains over 20 s (BAO 365)
+[2 quoted] tail regret: PostgreSQL over 720 CPU s, Bao no more than 30 (BAO 361)
+[3 example] Q1: gold [(2,)] pred [(2,)] hit 1 R 1.00
+[3 example] Q2: gold [(30750.0,)] pred [(0.0,)] hit 0 R 0.00
+[3 example] Q3: gold [('Nguyen',), ('Wood',)] pred [('Milgrom',), ('Nguyen',), ('Wood',)] hit 0 R 0.00
+[3 example] Q4: gold [('Nguyen',)] pred [('Nguyen',)] hit 1 R 0.50
+[3 example] EX = 0.500, VES = 0.375
+[3 example] Q4 R = sqrt(0.90/3.60) = 0.50; a predicted query twice as fast: sqrt(2) = 1.414
+[3 example] SQLite AVG over text 'US$...' returns 0.0
+[3 quoted] 12,751 pairs, 95 databases, 33.4 GB, 37 domains (BIRD 17)
+[3 quoted] 69 train, 11 dev, 15 test databases; Kaggle 32%, CTU Prague 48%, built 20% (BIRD 91)
+[3 quoted] GPT-4 54.89% EX test vs human 92.96% (BIRD 17, 169)
+[3 quoted] Spider top EX rose from 53.5% to 85.3% in three years (BIRD 21, 59)
+[3 quoted] Table 1 rows/DB: WikiSQL 17, Spider 2K, KaggleDBQA 280K, BIRD 549K; tables/DB 1, 5.1, 2.3, 7.3 (BIRD 115)
+[3 quoted] value illustration needed by 70.1% of questions (BIRD 113)
+[3 quoted] Table 2 test EX w/o -> w/ knowledge: T5-3B 11.17 -> 24.05; ChatGPT 26.77 -> 39.30; Claude-2 34.60 -> 49.02; GPT-4 34.88 -> 54.89; GPT-4+DIN-SQL 55.90; human 72.37 -> 92.96 (BIRD 169)
+[3 quoted] Table 3 test VES with knowledge: GPT-4 60.77; human 90.27 (BIRD 177)
+[3 quoted] error types ChatGPT: schema linking 41.6%, database content 40.8%, evidence 17.6% (BIRD 213)
+[3 quoted] two-stage optimisation saves 77.75% time on 10 examples; indexes 87.3% (BIRD 193, 195)
+[3 quoted] each SQL run 100 times; outliers beyond 3 std dropped (BIRD 163, 663-669)
+[3 quoted] difficulty simple 30%, moderate 60%, challenging 10% (BIRD 475)
+[3 quoted] ChatGPT EX dev by level w/o KG: 31.08, 13.29, 12.08 (BIRD 487)
+[3 quoted] Fig 1 coach query: 22.4 s vs 4.0 s (BIRD 51-53)
+[3 computed] Fig 1 coach query ratio 22.4/4.0 = 5.6x; R for the slow query = sqrt(4.0/22.4) = 0.42
+[3 computed] GPT-4 gain from evidence (test): 20.01 points; gap to human 38.07 points
+[4 quoted] five strategies: DB-first, LLM-first, middle layer, pipe-connected, platform-based (SURVEY 81, 93)
+[4 quoted] Table 3 ratings (SURVEY 179)
+[Q2] key 41: stage-1 p_hat=10.25, 2*p_hat/12=1.708, expert 1, expert p_hat=9.37, range [9.00, 9.55] -> positions 9..9, true 9
+[Quiz 2] key 43: p_hat=10.75, range [9.25, 12.75] -> positions 10..11, true 10
+[Quiz 5] sampled model on Qa {'H0': 2.5, 'H1': 1.8, 'H2': 2.4} -> picks H1, regret 93.0 s
+[Quiz 6] hits [1, 1, 0, 1, 0], R [1.0, 2.0, 0.0, 0.5, 0.0], EX 0.60, VES 0.70
+[Q4] Q-error: predict 8 s, true 2 s -> 3.0; predict 2 s, true 8 s -> 3.0; common definition without -1: 4.0
+[2 running-sim] default: mean cumulative regret after 500 runs 5005 s, still losing >1.5 s/run at the end 100.0%
+[2 running-sim] greedy: mean cumulative regret after 500 runs 153 s, still losing >1.5 s/run at the end 0.1%
+[2 running-sim] thompson: mean cumulative regret after 500 runs 174 s, still losing >1.5 s/run at the end 0.0%
+[Q5] Q2 repaired: hits [1, 1, 0, 1], EX 0.750, VES 0.625
+[Q5] Q4 predicted in 0.45 s instead of 3.60 s: R = sqrt(0.90/0.45) = 1.414
+[1 results] Map RMI 10k experts 0.15 MB vs 13.11 MB: 87x smaller, 98 ns (LI 193)
+[1 hash] expected keys in a taken slot, 12 keys, 12 slots: 4.2
+[3 results] evidence gains (test EX, points): T5-3B 12.88, ChatGPT 12.53, Claude-2 14.42, GPT-4 20.01
+[3 quoted] Spider vs BIRD dev EX, same prompts: ChatGPT 72.1 vs 37.2; DIN-SQL 82.8 vs 50.7 (BIRD Figure 6, image p8_1, line 183-185)
+[2 quoted] Neo overtakes PostgreSQL after 24 h and Bao after 65 h on a stable workload (BAO 351)
+[Q6] (a) gold [(2,)]; predicted error: no such column: positiontitle
+[Q6] (b) gold [('Adams',), ('Tran',)]; predicted []
+[Q6] (c) gold [('Nguyen',), ('Wood',)]; predicted [('Milgrom',), ('Nguyen',), ('Wood',)]
+[2 action] non-empty join subsets x non-empty scan subsets = 49; paper uses 48 (BAO 253)
+[2 explain] q1 H0: top join Nested Loop, estimated 82, actual 718663, ratio 8764; execution 1170 ms (read from the lab plan files)
+[2 explain] q1 H1: top join Hash Join, estimated 82, actual 718663, ratio 8764; execution 285 ms (read from the lab plan files)
+[3 results] evidence gains on the test set across the models of Table 2: min 5.83 (T5-Base), max 20.01 (GPT-4) (BIRD 169)
+[3 quoted] DIN-SQL: reasoning prompt with value sampling, few-shot demonstrations and self-correction (BIRD 175)
+[3 quoted] content errors: wrong structure recall (rtype not in satscores), fake schema items, values predicted incorrectly (BIRD 213)
+[0 quoted] five AI4DB groups: configuration, optimization, design, monitoring, security (AI4DB 9, 43-49, 79-121)
+[0 quoted] configuration: knob tuning, index advisor, view advisor, SQL rewriter, partition (AI4DB 79-89)
+[0 quoted] optimization: cardinality/cost estimation, join order, end-to-end optimizer (AI4DB 91-97)
+[0 quoted] design: learned indexes (cites Kraska et al.), learned data structures, transaction management (AI4DB 99-105)
+[0 quoted] monitoring: health, activity, performance prediction (AI4DB 107-113); security: sensitive data, access control, SQL injection (AI4DB 115-121)
+[0 quoted] hundreds of knobs (memory allocation, I/O control, logging); millions of cloud database instances (AI4DB 81)
+[0 quoted] empirical techniques cannot meet the high-performance requirement ... especially on the cloud (AI4DB 35)
+[0 quoted] explore larger design space than humans (AI4DB 77)
+[0 quoted] open problems: model validation (163), training data (167), adaptability (169) (AI4DB)
+[0 quoted] DB4AI is the reverse direction (AI4DB 9, 125-153)
+[0 quoted] LLM4DATA groups: data manipulation, data analysis, system optimization (LLMxDATA 7, 33-39, 87-119)
+[0 quoted] data manipulation prepares data for downstream non-LLM tasks (LLMxDATA 921)
+[0 quoted] NL2SQL is the relational natural-language interface task (LLMxDATA 1023)
+[0 quoted] system optimization: configuration tuning, query optimization, anomaly diagnosis (LLMxDATA 1137)
+[0 quoted] LLMSteer: LLM embeddings train a hint classifier; LLMOpt: fine-tuned hint generator and selector (LLMxDATA 1199)
+[0 quoted] LLM-based query optimizers need minutes per query vs milliseconds (LLMxDATA 1261)
+[0 quoted] arXiv preprint (PDF metadata creator 'arXiv GenPDF')
+[4 quoted] three dimensions: purpose, system layer or endpoint, degree of coupling (SURVEY 91)
+[4 quoted] categories are non-orthogonal; DB-first operators plus Flink pipes as hybrid (SURVEY 95)
+[4 quoted] LLM-as-optimizer: rewriting, join order, plan selection; LLM-PM suggests hints such as join strategies (SURVEY 109)
+[4 quoted] LLM-as-executor: UDF or native operator; FlockMTL in DuckDB (SURVEY 111)
+[4 quoted] middle-layer tools turn user intent into SQL and return results (SURVEY 127)
+[4 quoted] choice factors: real-time -> DB-first, pipe-connected or platform-based; multi-modal -> DB-first; LLM functionality -> LLM-first; cloud-native -> platform-based; hybrids (SURVEY 151-161)
+[4 quoted] Table 3: DB-first strong on coupling, real-time, security, weak on extensibility; extensibility strong for the other four (SURVEY 179)

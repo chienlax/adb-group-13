@@ -1,0 +1,93 @@
+{
+ "Plan": {
+  "Node Type": "Aggregate",
+  "Strategy": "Plain",
+  "Partial Mode": "Simple",
+  "Parallel Aware": false,
+  "Async Capable": false,
+  "Startup Cost": 26925.2,
+  "Total Cost": 26925.21,
+  "Plan Rows": 1,
+  "Plan Width": 40,
+  "Actual Rows": 1,
+  "Actual Loops": 1,
+  "Plans": [
+   {
+    "Node Type": "Nested Loop",
+    "Parent Relationship": "Outer",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Join Type": "Inner",
+    "Startup Cost": 0.3,
+    "Total Cost": 26202.01,
+    "Plan Rows": 144638,
+    "Plan Width": 6,
+    "Actual Rows": 144992,
+    "Actual Loops": 1,
+    "Inner Unique": true,
+    "Plans": [
+     {
+      "Node Type": "Seq Scan",
+      "Parent Relationship": "Outer",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "orders",
+      "Alias": "o",
+      "Startup Cost": 0.0,
+      "Total Cost": 8244.0,
+      "Plan Rows": 146052,
+      "Plan Width": 10,
+      "Actual Rows": 146070,
+      "Actual Loops": 1,
+      "Filter": "((order_year >= 2023) AND (status <> 'cancelled'::text))",
+      "Rows Removed by Filter": 153930
+     },
+     {
+      "Node Type": "Memoize",
+      "Parent Relationship": "Inner",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.3,
+      "Total Cost": 0.33,
+      "Plan Rows": 1,
+      "Plan Width": 4,
+      "Actual Rows": 1,
+      "Actual Loops": 146070,
+      "Cache Key": "o.customer_id",
+      "Cache Mode": "logical",
+      "Cache Hits": 110460,
+      "Cache Misses": 35610,
+      "Cache Evictions": 0,
+      "Cache Overflows": 0,
+      "Peak Memory Usage": 3605,
+      "Plans": [
+       {
+        "Node Type": "Index Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "customers_pkey",
+        "Relation Name": "customers",
+        "Alias": "c",
+        "Startup Cost": 0.29,
+        "Total Cost": 0.32,
+        "Plan Rows": 1,
+        "Plan Width": 4,
+        "Actual Rows": 1,
+        "Actual Loops": 35610,
+        "Index Cond": "(customer_id = o.customer_id)",
+        "Rows Removed by Index Recheck": 0,
+        "Filter": "(segment <> 'vip'::text)",
+        "Rows Removed by Filter": 0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "Planning Time": 0.336,
+ "Triggers": [],
+ "Execution Time": 81.693
+}

@@ -1,0 +1,120 @@
+{
+ "Plan": {
+  "Node Type": "Aggregate",
+  "Strategy": "Plain",
+  "Partial Mode": "Simple",
+  "Parallel Aware": false,
+  "Async Capable": false,
+  "Startup Cost": 1779.27,
+  "Total Cost": 1779.28,
+  "Plan Rows": 1,
+  "Plan Width": 40,
+  "Actual Rows": 1,
+  "Actual Loops": 1,
+  "Plans": [
+   {
+    "Node Type": "Nested Loop",
+    "Parent Relationship": "Outer",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Join Type": "Inner",
+    "Startup Cost": 4.9,
+    "Total Cost": 1775.4,
+    "Plan Rows": 387,
+    "Plan Width": 10,
+    "Actual Rows": 158,
+    "Actual Loops": 1,
+    "Inner Unique": false,
+    "Plans": [
+     {
+      "Node Type": "Nested Loop",
+      "Parent Relationship": "Outer",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Join Type": "Inner",
+      "Startup Cost": 4.48,
+      "Total Cost": 1705.07,
+      "Plan Rows": 108,
+      "Plan Width": 4,
+      "Actual Rows": 44,
+      "Actual Loops": 1,
+      "Inner Unique": false,
+      "Plans": [
+       {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "customers",
+        "Alias": "c",
+        "Startup Cost": 0.0,
+        "Total Cost": 1134.0,
+        "Plan Rows": 18,
+        "Plan Width": 4,
+        "Actual Rows": 10,
+        "Actual Loops": 1,
+        "Filter": "((segment = 'vip'::text) AND (city = 'city003'::text))",
+        "Rows Removed by Filter": 49990
+       },
+       {
+        "Node Type": "Bitmap Heap Scan",
+        "Parent Relationship": "Inner",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Startup Cost": 4.48,
+        "Total Cost": 31.66,
+        "Plan Rows": 7,
+        "Plan Width": 8,
+        "Actual Rows": 4,
+        "Actual Loops": 10,
+        "Recheck Cond": "(c.customer_id = customer_id)",
+        "Rows Removed by Index Recheck": 0,
+        "Exact Heap Blocks": 44,
+        "Lossy Heap Blocks": 0,
+        "Plans": [
+         {
+          "Node Type": "Bitmap Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Index Name": "orders_customer_id",
+          "Startup Cost": 0.0,
+          "Total Cost": 4.48,
+          "Plan Rows": 7,
+          "Plan Width": 0,
+          "Actual Rows": 4,
+          "Actual Loops": 10,
+          "Index Cond": "(customer_id = c.customer_id)"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "Node Type": "Index Scan",
+      "Parent Relationship": "Inner",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "order_items_order_id",
+      "Relation Name": "order_items",
+      "Alias": "i",
+      "Startup Cost": 0.43,
+      "Total Cost": 0.61,
+      "Plan Rows": 4,
+      "Plan Width": 14,
+      "Actual Rows": 4,
+      "Actual Loops": 44,
+      "Index Cond": "(order_id = o.order_id)",
+      "Rows Removed by Index Recheck": 0
+     }
+    ]
+   }
+  ]
+ },
+ "Planning Time": 0.656,
+ "Triggers": [],
+ "Execution Time": 2.731
+}

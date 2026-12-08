@@ -1,0 +1,20 @@
+B3 SHA-256 of data/recorded_plans.csv (LF line endings): c89f1893011c7298d79c3852a32c48acd8dd8a64c136086200171f757bc46374
+B3 best single hint set: H1 (total over the queries 0.487 s, H0 1.315 s)
+B3 q1 fastest H1 0.2846 s, second H4 0.7842 s, gap 0.4996 s, log gap 1.014
+B3 q2 fastest H3 0.0024 s, second H2 0.0025 s, gap 0.0001 s, log gap 0.041
+B3 q3 fastest H3 0.0987 s, second H1 0.0988 s, gap 0.0001 s, log gap 0.001
+B3 q4 fastest H3 0.0385 s, second H0 0.0389 s, gap 0.0004 s, log gap 0.010
+B3 default mean cumulative regret at round 500 (s): 111.4
+B3 default 5th and 95th percentile (s): 97.2 and 125.5
+B3 default mean regret per query at round 500 (s): q1 110.71, q2 0.04, q3 0.59, q4 0.05
+B3 best_single mean cumulative regret at round 500 (s): 7.8
+B3 best_single 5th and 95th percentile (s): 6.8 and 8.7
+B3 best_single mean regret per query at round 500 (s): q1 0.00, q2 7.60, q3 0.01, q4 0.20
+B3 greedy mean cumulative regret at round 500 (s): 4.7
+B3 greedy 5th and 95th percentile (s): 4.1 and 5.1
+B3 greedy mean regret per query at round 500 (s): q1 3.44, q2 0.50, q3 0.60, q4 0.15
+B3 greedy share of seeds locked in (more than 90% of the query's choices in the last 100 rounds not its fastest hint set): q1 0.4%, q2 52.0%, q3 64.4%, q4 58.6%
+B3 thompson mean cumulative regret at round 500 (s): 5.7
+B3 thompson 5th and 95th percentile (s): 4.5 and 7.2
+B3 thompson mean regret per query at round 500 (s): q1 4.19, q2 0.50, q3 0.75, q4 0.26
+B3 thompson share of seeds locked in (more than 90% of the query's choices in the last 100 rounds not its fastest hint set): q1 0.0%, q2 11.3%, q3 23.7%, q4 18.8%
